@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Core Palette — NVIDIA Power Green High-Contrast */
+  --color-void: #000000;
+  --color-obsidian: #1a1a1a;
+  --color-graphite: #262626;
+  --color-paper: #f4f4f1;
+  --color-paper-surface: #e9e9e3;
+  --color-ink: #0f100f;
+  --color-ink-muted: #474945;
+
+  /* Accent Tokens — Pure Signal, Never Large Surface Fill */
+  --color-nvidia: #76b900;
+  --color-nvidia-ink: #3c6100;
+  --color-lime-signal: #bff230;
+  --color-signal-orange: #df6500;
+  --color-signal-orange-ink: #a64900;
+
+  /* Structural Neutrals */
+  --color-muted: #a7a7a7;
+  --color-border-dark: #5e5e5e;
+  --color-border-subtle: #2c2c2c;
+  --color-border-light: #cecec7;
+
+  /* Typography */
+  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Sharp Engineered Radii */
+  --radius-none: 0px;
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-void);
+    color: #f4f4f1;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-tap-highlight-color: rgba(118, 185, 0, 0.2);
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-void);
+    color: #f4f4f1;
+    line-height: 1.6;
+    overflow-x: clip;
+    max-width: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-nvidia);
+    outline-offset: 2px;
+  }
+
+  select.select-dark {
+    background-color: #0a0a0a;
+    color: #f4f4f1;
+  }
+
+  select.select-dark option {
+    background-color: #141414;
+    color: #f4f4f1;
+  }
+}
+
+/* Machined Buttons — 2px Solid NVIDIA Green Border, Sharp 2px Radius */
+.btn-nvidia-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  border: 2px solid var(--color-nvidia);
+  border-radius: 2px;
+  background-color: #000000;
+  color: #f4f4f1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition-property: background-color, border-color, color, transform;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-nvidia-dark:hover {
+  background-color: #142000;
+  border-color: var(--color-lime-signal);
+  color: #ffffff;
+}
+
+.btn-nvidia-dark:active {
+  transform: translateY(1px);
+}
+
+.btn-nvidia-dark:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-ghost-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  border: 1.5px solid var(--color-border-dark);
+  border-radius: 2px;
+  background-color: transparent;
+  color: #f4f4f1;
+  font-family: var(--font-display);
+  font-weight: 600;
+  transition-property: background-color, border-color, color, transform;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-ghost-dark:hover {
+  border-color: #f4f4f1;
+  background-color: #1a1a1a;
+}
+
+.btn-ghost-dark:active {
+  transform: translateY(1px);
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal {
+  animation: heroReveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-reveal {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
