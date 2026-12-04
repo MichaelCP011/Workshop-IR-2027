@@ -1,4 +1,4 @@
-export type PackageId = "solo" | "trio" | "squad";
+export type PackageId = "solo" | "trio" | "sirkel";
 export type PaymentMethodId = "bank" | "ewallet" | "qris";
 export type ReferralCategoryId = "aslab_23" | "aslab_24" | "medsos" | "lainnya";
 
@@ -76,7 +76,7 @@ export const EVENT_INFO = {
 
 export const SPEAKER_INFO = {
   name: "Irfan Chairur Rachman, S.Kom.",
-  role: "Tim Leader Research Div. Standarisasi",
+  role: "AI Engineer",
   organization: "PLN Icon Plus",
   photoPath: "/images/speaker-placeholder.svg",
   summary:
@@ -105,9 +105,9 @@ export const TICKET_PACKAGES: TicketPackage[] = [
     tagline: "Satu transaksi untuk 3 peserta melalui 1 PIC.",
   },
   {
-    id: "squad",
-    name: "Squad Bundle",
-    label: "Squad (5 Orang)",
+    id: "sirkel",
+    name: "Sirkel Bundle",
+    label: "Sirkel (5 Orang)",
     seats: 5,
     price: 150000,
     savings: 25000,
