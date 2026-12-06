@@ -11,17 +11,17 @@ import {
 function getTokenClasses(role: TokenRole): string {
   switch (role) {
     case "positive":
-      return "border-b-2 border-[#76b900] bg-[#162200] text-[#d9ff70]";
+      return "border-b-2 border-neon bg-neon-tint text-neon-soft";
     case "negative":
-      return "border-b-2 border-[#df6500] bg-[#2a1400] text-[#ffb06e]";
+      return "border-b-2 border-alert bg-alert-tint text-alert-soft";
     case "sarcasm":
-      return "border-b-2 border-dashed border-[#df6500] bg-[#261808] text-[#ffd18c]";
+      return "border-b-2 border-dashed border-teal bg-navy-1 text-mint";
     case "negation":
-      return "border-b-2 border-[#a7a7a7] bg-[#232323] text-white";
+      return "border-b-2 border-muted bg-navy-2 text-white";
     case "stopword":
-      return "border border-[#2a2a2a] bg-[#141414] text-[#787878] line-through decoration-[#555555]";
+      return "border border-navy-3 bg-navy-1 text-muted-dim line-through decoration-border-dark";
     default:
-      return "border border-[#2e2e2e] bg-[#161616] text-[#d4d4ce]";
+      return "border border-navy-3 bg-navy-2 text-mint-soft";
   }
 }
 
@@ -31,13 +31,13 @@ function getSentimentAccent(label: "Positif" | "Negatif" | "Sarkasme" | "Netral"
 } {
   switch (label) {
     case "Positif":
-      return { text: "text-[#bff230]", border: "border-[#76b900]" };
+      return { text: "text-neon-soft", border: "border-neon" };
     case "Sarkasme":
-      return { text: "text-[#ff9233]", border: "border-[#df6500]" };
+      return { text: "text-teal", border: "border-teal" };
     case "Negatif":
-      return { text: "text-[#ff8533]", border: "border-[#df6500]" };
+      return { text: "text-alert-soft", border: "border-alert" };
     default:
-      return { text: "text-[#d4d4ce]", border: "border-[#5e5e5e]" };
+      return { text: "text-mint-soft", border: "border-border-dark" };
   }
 }
 
@@ -54,19 +54,19 @@ export function HeroSentimentLab() {
   };
 
   return (
-    <div className="border border-[#383838] border-t-2 border-t-[#76b900] bg-[#111111] shadow-[0_0_5px_rgba(0,0,0,0.3)]">
+    <div className="glass overflow-hidden">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#292929] bg-[#171717] px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy-3 bg-navy-2 px-4 py-3 sm:px-5">
         <div className="flex items-center gap-2.5">
-          <Terminal className="h-4 w-4 text-[#76b900]" aria-hidden="true" />
-          <span className="font-display text-sm font-bold text-[#f4f4f1]">
+          <Terminal className="h-4 w-4 text-neon" aria-hidden="true" />
+          <span className="font-sans text-sm font-bold text-mint">
             Simulasi Sentiment Tagger
           </span>
         </div>
         <button
           type="button"
           onClick={() => handleSelectSample(SAMPLE_POSTS[0].id, SAMPLE_POSTS[0].text)}
-          className="inline-flex items-center gap-1 font-mono text-xs text-[#a7a7a7] transition-colors duration-200 hover:text-[#f4f4f1]"
+          className="inline-flex items-center gap-1 font-mono text-xs text-muted transition-colors duration-200 hover:text-mint"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Reset</span>
@@ -74,7 +74,7 @@ export function HeroSentimentLab() {
       </div>
 
       {/* Presets */}
-      <div className="border-b border-[#262626] px-4 py-3 sm:px-5">
+      <div className="border-b border-navy-3 px-4 py-3 sm:px-5">
         <div
           className="flex flex-wrap gap-2"
           role="group"
@@ -90,8 +90,8 @@ export function HeroSentimentLab() {
                 aria-pressed={active}
                 className={`rounded-[2px] border px-2.5 py-1.5 font-mono text-xs transition-colors duration-200 ${
                   active
-                    ? "border-[#76b900] bg-[#182600] text-[#bff230]"
-                    : "border-[#363636] bg-[#181818] text-[#c7c7c2] hover:border-[#6e6e6e] hover:text-white"
+                    ? "border-neon bg-neon-tint text-neon-soft"
+                    : "border-navy-3 bg-navy-2 text-mint-soft hover:border-muted-dim hover:text-white"
                 }`}
               >
                 {sample.label}
@@ -102,10 +102,10 @@ export function HeroSentimentLab() {
       </div>
 
       {/* Input */}
-      <div className="border-b border-[#262626] px-4 py-3.5 sm:px-5">
+      <div className="border-b border-navy-3 px-4 py-3.5 sm:px-5">
         <label
           htmlFor="hero-nlp-input"
-          className="mb-1.5 block text-xs font-medium text-[#c7c7c2]"
+          className="mb-1.5 block text-xs font-medium text-mint-soft"
         >
           Teks Komentar
         </label>
@@ -119,48 +119,48 @@ export function HeroSentimentLab() {
             setText(e.target.value);
           }}
           placeholder="Ketik komentar berbahasa Indonesia…"
-          className="w-full resize-none rounded-[2px] border border-[#3a3a3a] bg-[#0a0a0a] px-3 py-2 text-base leading-relaxed text-[#f4f4f1] placeholder:text-[#6f6f6f] transition-colors duration-200 focus:border-[#76b900] sm:text-sm"
+          className="w-full resize-none rounded-[2px] border border-navy-4 bg-navy-1 px-3 py-2 text-base leading-relaxed text-mint placeholder:text-muted-dim transition-colors duration-200 focus:border-neon sm:text-sm"
         />
       </div>
 
       {/* Result */}
       <div className="px-4 py-4 sm:px-5" aria-live="polite">
-        <div className="grid grid-cols-1 gap-3 border-b border-[#262626] pb-4 sm:grid-cols-12 sm:items-end">
+        <div className="grid grid-cols-1 gap-3 border-b border-navy-3 pb-4 sm:grid-cols-12 sm:items-end">
           <div className={`border-l-2 ${accent.border} pl-3 sm:col-span-7`}>
-            <div className="text-xs text-[#a7a7a7]">Klasifikasi Sentimen</div>
+            <div className="text-xs text-muted">Klasifikasi Sentimen</div>
             <div className="mt-0.5 flex flex-wrap items-baseline gap-2.5">
               <span className={`font-display text-2xl font-bold ${accent.text}`}>
                 {analysis.label}
               </span>
-              <span className="font-mono text-xs text-[#c7c7c2] tabular-nums">
+              <span className="font-mono text-xs text-mint-soft tabular-nums">
                 {analysis.confidence}%
               </span>
             </div>
-            <div className="mt-0.5 text-xs text-[#a7a7a7]">
+            <div className="mt-0.5 text-xs text-muted">
               {analysis.emotion}
             </div>
           </div>
 
           <div className="space-y-1.5 sm:col-span-5">
             {[
-              { name: "Positif", val: analysis.scores.positif, color: "bg-[#76b900]" },
-              { name: "Negatif", val: analysis.scores.negatif, color: "bg-[#df6500]" },
-              { name: "Sarkasme", val: analysis.scores.sarkasme, color: "bg-[#f59e0b]" },
+              { name: "Positif", val: analysis.scores.positif, color: "bg-neon" },
+              { name: "Negatif", val: analysis.scores.negatif, color: "bg-alert" },
+              { name: "Sarkasme", val: analysis.scores.sarkasme, color: "bg-teal" },
             ].map((bar) => (
               <div
                 key={bar.name}
                 className="grid grid-cols-[4rem_1fr_2.25rem] items-center gap-2 sm:grid-cols-[4.5rem_1fr_2.5rem]"
               >
-                <span className="font-mono text-[11px] text-[#a7a7a7]">
+                <span className="font-mono text-[11px] text-muted">
                   {bar.name}
                 </span>
-                <div className="h-1.5 w-full bg-[#242424]">
+                <div className="h-1.5 w-full bg-navy-2">
                   <div
                     className={`h-full ${bar.color} transition-[width] duration-300 ease-out`}
                     style={{ width: `${bar.val}%` }}
                   />
                 </div>
-                <span className="text-right font-mono text-[11px] text-[#e5e5e0] tabular-nums">
+                <span className="text-right font-mono text-[11px] text-mint tabular-nums">
                   {bar.val}%
                 </span>
               </div>
@@ -171,17 +171,21 @@ export function HeroSentimentLab() {
         {/* Tokens */}
         <div className="pt-3.5">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-medium text-[#c7c7c2]">
+            <span className="font-medium text-mint-soft">
               Token &amp; Kata Dasar ({analysis.tokens.length})
             </span>
-            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#a7a7a7]">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-muted">
               <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden="true" className="h-2 w-2 bg-[#76b900]" />
+                <span aria-hidden="true" className="h-2 w-2 bg-neon" />
                 Positif
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden="true" className="h-2 w-2 bg-[#df6500]" />
-                Negatif / Sarkasme
+                <span aria-hidden="true" className="h-2 w-2 bg-alert" />
+                Negatif
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-2 w-2 bg-teal" />
+                Sarkasme
               </span>
             </div>
           </div>
@@ -201,7 +205,7 @@ export function HeroSentimentLab() {
                   >
                     <span>{tok.raw}</span>
                     {stemmed && (
-                      <span className="text-[10px] text-[#a7a7a7]">
+                      <span className="text-[10px] text-muted">
                         /{tok.stem}
                       </span>
                     )}

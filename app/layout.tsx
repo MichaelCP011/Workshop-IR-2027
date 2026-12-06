@@ -1,18 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Lexend, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Motion } from "@/components/Motion";
 
-const spaceGrotesk = Space_Grotesk({
+// Steelfish (judul) dimuat lewat @font-face di globals.css — file di public/fonts.
+const lexend = Lexend({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plus-jakarta-sans",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-lexend",
   display: "swap",
 });
 
@@ -24,7 +19,7 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#092d3d",
   width: "device-width",
   initialScale: 1,
 };
@@ -58,16 +53,17 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
+      className={`${lexend.variable} ${jetBrainsMono.variable}`}
     >
-      <body className="min-h-[100dvh] bg-void text-[#f4f4f1] antialiased selection:bg-[#76b900] selection:text-black">
+      <body className="min-h-[100dvh] bg-void text-mint antialiased selection:bg-neon selection:text-void">
         <a
           href="#konten-utama"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[500] focus:border-2 focus:border-[#76b900] focus:bg-black focus:px-4 focus:py-2 focus:font-display focus:text-sm focus:font-bold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[500] focus:border-2 focus:border-neon focus:bg-void focus:px-4 focus:py-2 focus:font-sans focus:text-sm focus:font-bold focus:text-white"
         >
           Langsung ke konten utama
         </a>
         {children}
+        <Motion />
       </body>
     </html>
   );

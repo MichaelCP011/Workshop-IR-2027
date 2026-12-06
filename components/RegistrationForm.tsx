@@ -30,6 +30,7 @@ import {
 } from "@/lib/generateReceiptPdf";
 import type { CompressedImageResult } from "@/lib/imageCompress";
 import { PaymentUpload } from "./PaymentUpload";
+import { Select } from "./Select";
 
 export interface ParticipantDraft {
   nama: string;
@@ -330,30 +331,30 @@ export function RegistrationForm() {
   if (receipt) {
     return (
       <div className="mx-auto max-w-[820px]">
-        <div className="border border-[#383838] border-t-2 border-t-[#76b900] bg-[#111111] p-4 sm:p-8">
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#292929] pb-5 sm:pb-6">
+        <div className="border border-navy-4 border-t-2 border-t-neon bg-navy-1 p-4 sm:p-8">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-navy-3 pb-5 sm:pb-6">
             <div className="flex min-w-0 items-start gap-3">
               <CheckCircle2
-                className="mt-0.5 h-6 w-6 shrink-0 text-[#bff230] sm:h-7 sm:w-7"
+                className="mt-0.5 h-6 w-6 shrink-0 text-neon-soft sm:h-7 sm:w-7"
                 aria-hidden="true"
               />
               <div className="min-w-0">
-                <h2 className="font-display text-xl font-bold text-[#f4f4f1] sm:text-2xl">
+                <h2 className="font-display text-xl font-bold text-mint sm:text-2xl">
                   Pendaftaran Berhasil
                 </h2>
-                <p className="mt-1 text-xs text-[#a7a7a7] sm:text-sm">
+                <p className="mt-1 text-xs text-muted sm:text-sm">
                   Unduh nota bukti pendaftaran di bawah ini sebagai arsip resmi.
                 </p>
               </div>
             </div>
-            <span className="rounded-[2px] border border-[#df6500] bg-[#261400] px-3 py-1 font-mono text-xs font-medium text-[#ff9b42]">
+            <span className="rounded-[2px] border border-teal bg-navy-1 px-3 py-1 font-mono text-xs font-medium text-mint">
               Status: {receipt.status}
             </span>
           </div>
 
           {receipt.mode === "demo" && receipt.message && (
-            <div className="mt-5 border-l-2 border-[#df6500] bg-[#1f130a] px-4 py-3 text-xs leading-relaxed text-[#f2c9a6]">
-              <strong className="font-semibold text-[#ff9b42]">
+            <div className="mt-5 border-l-2 border-teal bg-navy-1 px-4 py-3 text-xs leading-relaxed text-mint-soft">
+              <strong className="font-semibold text-mint">
                 Mode Pratinjau:
               </strong>{" "}
               {receipt.message}
@@ -361,12 +362,12 @@ export function RegistrationForm() {
           )}
 
           {/* Unique Registration ID Box */}
-          <div className="mt-6 flex flex-col justify-between gap-4 border border-[#3a3a3a] bg-[#171c13] p-4 sm:flex-row sm:items-center sm:p-5">
+          <div className="mt-6 flex flex-col justify-between gap-4 border border-navy-4 bg-neon-tint p-4 sm:flex-row sm:items-center sm:p-5">
             <div className="min-w-0">
-              <div className="text-xs text-[#a7a7a7]">ID Pendaftaran</div>
+              <div className="text-xs text-muted">ID Pendaftaran</div>
               <div
                 translate="no"
-                className="mt-1 break-all font-mono text-2xl font-semibold tracking-tight text-[#bff230] tabular-nums sm:text-3xl"
+                className="mt-1 break-all font-mono text-2xl font-semibold tracking-tight text-neon-soft tabular-nums sm:text-3xl"
               >
                 {receipt.regId}
               </div>
@@ -378,7 +379,7 @@ export function RegistrationForm() {
             >
               {copiedRegId ? (
                 <>
-                  <Check className="h-4 w-4 text-[#bff230]" aria-hidden="true" />
+                  <Check className="h-4 w-4 text-neon-soft" aria-hidden="true" />
                   <span>Tersalin</span>
                 </>
               ) : (
@@ -394,36 +395,36 @@ export function RegistrationForm() {
           </span>
 
           {/* Transaction Metadata */}
-          <dl className="mt-6 divide-y divide-[#242424] border-y border-[#242424] text-sm">
+          <dl className="mt-6 divide-y divide-navy-2 border-y border-navy-2 text-sm">
             <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3">
-              <dt className="text-[#a7a7a7]">Paket &amp; Total</dt>
-              <dd className="font-semibold text-[#f4f4f1] sm:col-span-2">
+              <dt className="text-muted">Paket &amp; Total</dt>
+              <dd className="font-semibold text-mint sm:col-span-2">
                 {receipt.paketLabel} —{" "}
-                <span className="font-mono text-[#bff230] tabular-nums">
+                <span className="font-mono text-neon-soft tabular-nums">
                   {formatRupiah(receipt.totalBayar)}
                 </span>{" "}
                 ({receipt.metodeBayar})
               </dd>
             </div>
             <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3">
-              <dt className="text-[#a7a7a7]">Ketua / PIC</dt>
-              <dd className="text-[#f4f4f1] sm:col-span-2">
+              <dt className="text-muted">Ketua / PIC</dt>
+              <dd className="text-mint sm:col-span-2">
                 <div className="font-semibold">{receipt.picNama}</div>
-                <div className="mt-0.5 text-xs text-[#c7c7c2]">
+                <div className="mt-0.5 text-xs text-mint-soft">
                   {receipt.picEmail} (
                   <span className="font-mono tabular-nums">{receipt.picWa}</span>)
                 </div>
               </dd>
             </div>
             <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3">
-              <dt className="text-[#a7a7a7]">Sumber / Referral</dt>
-              <dd className="text-[#e0e0da] sm:col-span-2">
+              <dt className="text-muted">Sumber / Referral</dt>
+              <dd className="text-mint-soft sm:col-span-2">
                 {receipt.referralAslab}
               </dd>
             </div>
             <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3">
-              <dt className="text-[#a7a7a7]">Waktu Tercatat</dt>
-              <dd className="font-mono text-xs text-[#c7c7c2] tabular-nums sm:col-span-2">
+              <dt className="text-muted">Waktu Tercatat</dt>
+              <dd className="font-mono text-xs text-mint-soft tabular-nums sm:col-span-2">
                 {receipt.timestamp}
               </dd>
             </div>
@@ -431,10 +432,10 @@ export function RegistrationForm() {
 
           {/* Daftar Peserta — Structured Row per Participant */}
           <div className="mt-6">
-            <h3 className="font-display text-sm font-bold text-[#f4f4f1]">
+            <h3 className="font-sans text-sm font-bold text-mint">
               Daftar Peserta ({receipt.participants.length} Orang)
             </h3>
-            <ol className="mt-2.5 divide-y divide-[#262626] border border-[#2f2f2f] bg-[#161616]">
+            <ol className="mt-2.5 divide-y divide-navy-3 border border-navy-3 bg-navy-2">
               {receipt.participants.map((p, index) => {
                 const prodiMeta = PRODI_OPTIONS.find(
                   (opt) => opt.value === p.prodi
@@ -448,23 +449,23 @@ export function RegistrationForm() {
                     className="grid grid-cols-1 gap-1 px-4 py-3 text-sm sm:grid-cols-12 sm:items-center sm:gap-3"
                   >
                     <div className="flex items-baseline gap-2.5 sm:col-span-5">
-                      <span className="font-mono text-xs text-[#bff230] tabular-nums">
+                      <span className="font-mono text-xs text-neon-soft tabular-nums">
                         {index + 1}.
                       </span>
-                      <span className="font-semibold text-[#f4f4f1]">
+                      <span className="font-semibold text-mint">
                         {p.nama}
                       </span>
                     </div>
-                    <div className="text-xs text-[#c7c7c2] sm:col-span-4">
+                    <div className="text-xs text-mint-soft sm:col-span-4">
                       {prodiLabel}
                       {p.nim ? (
-                        <span className="font-mono text-[#a7a7a7]">
+                        <span className="font-mono text-muted">
                           {" "}
                           — {p.nim}
                         </span>
                       ) : null}
                     </div>
-                    <div className="truncate font-mono text-xs text-[#a7a7a7] sm:col-span-3 sm:text-right">
+                    <div className="truncate font-mono text-xs text-muted sm:col-span-3 sm:text-right">
                       {p.email}
                     </div>
                   </li>
@@ -478,14 +479,14 @@ export function RegistrationForm() {
             <button
               type="button"
               onClick={() => downloadRegistrationReceiptPdf(receipt)}
-              className="btn-nvidia-dark w-full px-6 py-3.5 text-sm sm:w-auto"
+              className="btn-primary w-full px-6 py-3.5 text-sm sm:w-auto"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Download Bukti Pendaftaran (PDF)</span>
             </button>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#242424] pt-5 text-xs text-[#a7a7a7]">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-navy-2 pt-5 text-xs text-muted">
             <Link
               href="/"
               className="underline underline-offset-4 hover:text-white"
@@ -530,28 +531,28 @@ export function RegistrationForm() {
                     aria-current={isCurrent ? "step" : undefined}
                     className={`w-full border px-2 py-2.5 text-left transition-colors duration-200 sm:px-3 sm:py-3 ${
                       isCurrent
-                        ? "border-[#76b900] bg-[#151e0b] text-[#f4f4f1]"
+                        ? "border-neon bg-neon-tint text-mint"
                         : isDone
-                        ? "border-[#3c6100] bg-[#121212] text-[#d4d4ce] hover:border-[#76b900]"
-                        : "cursor-default border-[#292929] bg-[#0d0d0d] text-[#7a7a7a]"
+                        ? "border-neon-ink bg-navy-1 text-mint-soft hover:border-neon"
+                        : "cursor-default border-navy-3 bg-navy-1 text-muted-dim"
                     }`}
                   >
                     <div className="flex items-center justify-between font-mono text-[10px] sm:text-xs">
                       <span
                         className={
-                          isCurrent || isDone ? "text-[#bff230]" : "text-[#6f6f6f]"
+                          isCurrent || isDone ? "text-neon-soft" : "text-muted-dim"
                         }
                       >
                         Langkah {item.number}
                       </span>
                       {isDone && (
                         <Check
-                          className="h-3.5 w-3.5 shrink-0 text-[#bff230]"
+                          className="h-3.5 w-3.5 shrink-0 text-neon-soft"
                           aria-hidden="true"
                         />
                       )}
                     </div>
-                    <div className="mt-0.5 truncate font-display text-[11px] font-bold sm:mt-1 sm:text-sm">
+                    <div className="mt-0.5 truncate font-sans text-[11px] font-bold sm:mt-1 sm:text-sm">
                       {item.title}
                     </div>
                   </button>
@@ -564,8 +565,8 @@ export function RegistrationForm() {
         <form onSubmit={handleSubmit} noValidate>
           {/* STEP 1: Pilih Paket */}
           {step === 1 && (
-            <section className="border border-[#2f2f2f] border-t-2 border-t-[#76b900] bg-[#111111] p-4 sm:p-7">
-              <h2 className="font-display text-lg font-bold text-[#f4f4f1] sm:text-xl">
+            <section className="border border-navy-3 border-t-2 border-t-neon bg-navy-1 p-4 sm:p-7">
+              <h2 className="font-sans text-lg font-bold text-mint sm:text-xl">
                 Pilih Paket Pendaftaran
               </h2>
 
@@ -578,8 +579,8 @@ export function RegistrationForm() {
                       key={pkg.id}
                       className={`block cursor-pointer border p-4 transition-colors duration-200 sm:p-5 ${
                         selected
-                          ? "border-[#76b900] bg-[#151e0c]"
-                          : "border-[#323232] bg-[#161616] hover:border-[#5e5e5e]"
+                          ? "border-neon bg-neon-tint"
+                          : "border-navy-3 bg-navy-2 hover:border-border-dark"
                       }`}
                     >
                       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
@@ -590,33 +591,33 @@ export function RegistrationForm() {
                             value={pkg.id}
                             checked={selected}
                             onChange={() => handleSelectPackage(pkg.id)}
-                            className="mt-1 h-4 w-4 shrink-0 accent-[#76b900]"
+                            className="mt-1 h-4 w-4 shrink-0 accent-neon"
                           />
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-display text-base font-bold text-[#f4f4f1] sm:text-lg">
+                              <span className="font-sans text-base font-bold text-mint sm:text-lg">
                                 {pkg.name}
                               </span>
-                              <span className="rounded-[2px] border border-[#3d3d3d] bg-[#1f1f1f] px-2 py-0.5 font-mono text-xs text-[#e0e0da] tabular-nums">
+                              <span className="rounded-[2px] border border-navy-4 bg-navy-2 px-2 py-0.5 font-mono text-xs text-mint-soft tabular-nums">
                                 {pkg.seats} Peserta
                               </span>
                               {pkg.savings > 0 && (
-                                <span className="rounded-[2px] border border-[#76b900] bg-[#142000] px-2 py-0.5 font-mono text-xs text-[#bff230] tabular-nums">
+                                <span className="rounded-[2px] border border-neon bg-neon-tint px-2 py-0.5 font-mono text-xs text-neon-soft tabular-nums">
                                   Hemat {formatRupiah(pkg.savings)}
                                 </span>
                               )}
                             </div>
-                            <p className="mt-1 text-xs text-[#a7a7a7]">
+                            <p className="mt-1 text-xs text-muted">
                               {pkg.tagline}
                             </p>
                           </div>
                         </div>
 
                         <div className="flex items-baseline justify-between pl-7 sm:block sm:pl-0 sm:text-right">
-                          <div className="font-mono text-xl font-semibold text-[#f4f4f1] tabular-nums sm:text-2xl">
+                          <div className="font-mono text-xl font-semibold text-mint tabular-nums sm:text-2xl">
                             {formatRupiah(pkg.price)}
                           </div>
-                          <div className="font-mono text-xs text-[#a7a7a7] tabular-nums">
+                          <div className="font-mono text-xs text-muted tabular-nums">
                             {formatRupiah(pkg.pricePerPerson)} / orang
                           </div>
                         </div>
@@ -626,14 +627,14 @@ export function RegistrationForm() {
                 })}
               </fieldset>
 
-              <div className="mt-6 flex justify-end border-t border-[#262626] pt-5 sm:mt-7">
+              <div className="mt-6 flex justify-end border-t border-navy-3 pt-5 sm:mt-7">
                 <button
                   type="button"
                   onClick={() => {
                     setStep(2);
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  className="btn-nvidia-dark w-full px-6 py-3 text-sm sm:w-auto"
+                  className="btn-primary w-full px-6 py-3 text-sm sm:w-auto"
                 >
                   Lanjut ({selectedPackage.seats} Peserta)
                 </button>
@@ -652,15 +653,15 @@ export function RegistrationForm() {
                 return (
                   <fieldset
                     key={idx}
-                    className="min-w-0 border border-[#2f2f2f] border-t-2 border-t-[#76b900] bg-[#111111] p-4 sm:p-6"
+                    className="min-w-0 border border-navy-3 border-t-2 border-t-neon bg-navy-1 p-4 sm:p-6"
                   >
                     <legend className="sr-only">Peserta {idx + 1}</legend>
-                    <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#242424] pb-3 sm:mb-5 sm:pb-3.5">
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-navy-2 pb-3 sm:mb-5 sm:pb-3.5">
                       <div className="flex items-center gap-2.5">
-                        <span className="font-mono text-xs font-semibold text-[#bff230]">
+                        <span className="font-mono text-xs font-semibold text-neon-soft">
                           {idx + 1}/{selectedPackage.seats}
                         </span>
-                        <h3 className="font-display text-base font-bold text-[#f4f4f1]">
+                        <h3 className="font-sans text-base font-bold text-mint">
                           {isPic ? "Ketua / PIC" : `Peserta ${idx + 1}`}
                         </h3>
                       </div>
@@ -671,7 +672,7 @@ export function RegistrationForm() {
                       <div className="min-w-0 sm:col-span-2">
                         <label
                           htmlFor={`field-p_${idx}_nama`}
-                          className="mb-1.5 block text-xs font-semibold text-[#e0e0da]"
+                          className="mb-1.5 block text-xs font-semibold text-mint-soft"
                         >
                           Nama Lengkap (E-Sertifikat)
                         </label>
@@ -685,10 +686,10 @@ export function RegistrationForm() {
                             updateParticipant(idx, "nama", e.target.value)
                           }
                           placeholder="Budi Santoso…"
-                          className="w-full rounded-[2px] border border-[#3a3a3a] bg-[#0a0a0a] px-3.5 py-2.5 text-base text-[#f4f4f1] placeholder:text-[#666666] focus:border-[#76b900] sm:text-sm"
+                          className="w-full rounded-[10px] border border-navy-4 bg-navy-1 px-3.5 py-2.5 text-base text-mint placeholder:text-muted-dim focus:border-neon sm:text-sm"
                         />
                         {fieldErrors[`p_${idx}_nama`] && (
-                          <p className="mt-1.5 text-xs text-[#ff944d]">
+                          <p className="mt-1.5 text-xs text-alert-soft">
                             {fieldErrors[`p_${idx}_nama`]}
                           </p>
                         )}
@@ -698,32 +699,29 @@ export function RegistrationForm() {
                       <div className="min-w-0">
                         <label
                           htmlFor={`field-p_${idx}_prodi`}
-                          className="mb-1.5 block text-xs font-semibold text-[#e0e0da]"
+                          className="mb-1.5 block text-xs font-semibold text-mint-soft"
                         >
                           Program Studi / Kategori
                         </label>
-                        <select
+                        <Select
                           id={`field-p_${idx}_prodi`}
                           name={`participant_${idx}_prodi`}
                           value={participant.prodi}
-                          onChange={(e) =>
-                            updateParticipant(idx, "prodi", e.target.value)
+                          onChange={(value) =>
+                            updateParticipant(idx, "prodi", value)
                           }
-                          className="select-dark w-full rounded-[2px] border border-[#3a3a3a] px-3.5 py-2.5 text-base focus:border-[#76b900] sm:text-sm"
-                        >
-                          {PRODI_OPTIONS.map((opt) => (
-                            <option key={opt.value} value={opt.value}>
-                              {opt.value}
-                            </option>
-                          ))}
-                        </select>
+                          options={PRODI_OPTIONS.map((opt) => ({
+                            value: opt.value,
+                            label: opt.value,
+                          }))}
+                        />
                       </div>
 
                       {/* NIM */}
                       <div className="min-w-0">
                         <label
                           htmlFor={`field-p_${idx}_nim`}
-                          className="mb-1.5 block text-xs font-semibold text-[#e0e0da]"
+                          className="mb-1.5 block text-xs font-semibold text-mint-soft"
                         >
                           NIM {prodiMeta?.isItpln ? "" : "(Opsional)"}
                         </label>
@@ -741,10 +739,10 @@ export function RegistrationForm() {
                           placeholder={
                             prodiMeta?.isItpln ? "202331042…" : "Opsional…"
                           }
-                          className="w-full rounded-[2px] border border-[#3a3a3a] bg-[#0a0a0a] px-3.5 py-2.5 font-mono text-base text-[#f4f4f1] placeholder:font-sans placeholder:text-[#666666] focus:border-[#76b900] sm:text-sm"
+                          className="w-full rounded-[10px] border border-navy-4 bg-navy-1 px-3.5 py-2.5 font-mono text-base text-mint placeholder:font-sans placeholder:text-muted-dim focus:border-neon sm:text-sm"
                         />
                         {fieldErrors[`p_${idx}_nim`] && (
-                          <p className="mt-1.5 text-xs text-[#ff944d]">
+                          <p className="mt-1.5 text-xs text-alert-soft">
                             {fieldErrors[`p_${idx}_nim`]}
                           </p>
                         )}
@@ -755,7 +753,7 @@ export function RegistrationForm() {
                         <div className="min-w-0 sm:col-span-2">
                           <label
                             htmlFor={`field-p_${idx}_instansiLain`}
-                            className="mb-1.5 block text-xs font-semibold text-[#e0e0da]"
+                            className="mb-1.5 block text-xs font-semibold text-mint-soft"
                           >
                             Asal Instansi / Kampus
                           </label>
@@ -769,10 +767,10 @@ export function RegistrationForm() {
                               updateParticipant(idx, "instansiLain", e.target.value)
                             }
                             placeholder="Nama kampus atau instansi…"
-                            className="w-full rounded-[2px] border border-[#3a3a3a] bg-[#0a0a0a] px-3.5 py-2.5 text-base text-[#f4f4f1] placeholder:text-[#666666] focus:border-[#76b900] sm:text-sm"
+                            className="w-full rounded-[10px] border border-navy-4 bg-navy-1 px-3.5 py-2.5 text-base text-mint placeholder:text-muted-dim focus:border-neon sm:text-sm"
                           />
                           {fieldErrors[`p_${idx}_instansiLain`] && (
-                            <p className="mt-1.5 text-xs text-[#ff944d]">
+                            <p className="mt-1.5 text-xs text-alert-soft">
                               {fieldErrors[`p_${idx}_instansiLain`]}
                             </p>
                           )}
@@ -783,7 +781,7 @@ export function RegistrationForm() {
                       <div className="min-w-0">
                         <label
                           htmlFor={`field-p_${idx}_email`}
-                          className="mb-1.5 block text-xs font-semibold text-[#e0e0da]"
+                          className="mb-1.5 block text-xs font-semibold text-mint-soft"
                         >
                           Email Aktif
                         </label>
@@ -798,10 +796,10 @@ export function RegistrationForm() {
                             updateParticipant(idx, "email", e.target.value)
                           }
                           placeholder="nama@gmail.com…"
-                          className="w-full rounded-[2px] border border-[#3a3a3a] bg-[#0a0a0a] px-3.5 py-2.5 text-base text-[#f4f4f1] placeholder:text-[#666666] focus:border-[#76b900] sm:text-sm"
+                          className="w-full rounded-[10px] border border-navy-4 bg-navy-1 px-3.5 py-2.5 text-base text-mint placeholder:text-muted-dim focus:border-neon sm:text-sm"
                         />
                         {fieldErrors[`p_${idx}_email`] && (
-                          <p className="mt-1.5 text-xs text-[#ff944d]">
+                          <p className="mt-1.5 text-xs text-alert-soft">
                             {fieldErrors[`p_${idx}_email`]}
                           </p>
                         )}
@@ -811,7 +809,7 @@ export function RegistrationForm() {
                       <div className="min-w-0">
                         <label
                           htmlFor={`field-p_${idx}_whatsapp`}
-                          className="mb-1.5 block text-xs font-semibold text-[#e0e0da]"
+                          className="mb-1.5 block text-xs font-semibold text-mint-soft"
                         >
                           Nomor WhatsApp
                         </label>
@@ -827,10 +825,10 @@ export function RegistrationForm() {
                             updateParticipant(idx, "whatsapp", e.target.value)
                           }
                           placeholder="081234567890…"
-                          className="w-full rounded-[2px] border border-[#3a3a3a] bg-[#0a0a0a] px-3.5 py-2.5 font-mono text-base text-[#f4f4f1] placeholder:font-sans placeholder:text-[#666666] focus:border-[#76b900] sm:text-sm"
+                          className="w-full rounded-[10px] border border-navy-4 bg-navy-1 px-3.5 py-2.5 font-mono text-base text-mint placeholder:font-sans placeholder:text-muted-dim focus:border-neon sm:text-sm"
                         />
                         {fieldErrors[`p_${idx}_whatsapp`] && (
-                          <p className="mt-1.5 text-xs text-[#ff944d]">
+                          <p className="mt-1.5 text-xs text-alert-soft">
                             {fieldErrors[`p_${idx}_whatsapp`]}
                           </p>
                         )}
@@ -841,8 +839,8 @@ export function RegistrationForm() {
               })}
 
               {/* Simplified Cascading Referral Card */}
-              <div className="min-w-0 border border-[#2f2f2f] bg-[#111111] p-4 sm:p-6">
-                <h3 className="font-display text-base font-bold text-[#f4f4f1]">
+              <div className="min-w-0 border border-navy-3 bg-navy-1 p-4 sm:p-6">
+                <h3 className="font-sans text-base font-bold text-mint">
                   Sumber Informasi / Kode Referral Aslab
                 </h3>
 
@@ -850,44 +848,41 @@ export function RegistrationForm() {
                   <div className="min-w-0">
                     <label
                       htmlFor="field-referralCategory"
-                      className="mb-1.5 block text-xs font-semibold text-[#e0e0da]"
+                      className="mb-1.5 block text-xs font-semibold text-mint-soft"
                     >
                       Sumber Informasi
                     </label>
-                    <select
+                    <Select
                       id="field-referralCategory"
                       name="referral_category"
                       value={referralCategory}
-                      onChange={(e) =>
-                        handleCategoryChange(e.target.value as ReferralCategoryId)
+                      onChange={(value) =>
+                        handleCategoryChange(value as ReferralCategoryId)
                       }
-                      className="select-dark w-full rounded-[2px] border border-[#3a3a3a] px-3.5 py-2.5 text-base focus:border-[#76b900] sm:text-sm"
-                    >
-                      {REFERRAL_CATEGORIES.map((cat) => (
-                        <option key={cat.id} value={cat.id}>
-                          {cat.label}
-                        </option>
-                      ))}
-                    </select>
+                      options={REFERRAL_CATEGORIES.map((cat) => ({
+                        value: cat.id,
+                        label: cat.label,
+                      }))}
+                    />
                   </div>
 
                   {isAslabCategory && (
                     <div className="min-w-0">
                       <label
                         htmlFor="field-aslabCode"
-                        className="mb-1.5 block text-xs font-semibold text-[#e0e0da]"
+                        className="mb-1.5 block text-xs font-semibold text-mint-soft"
                       >
                         Kode Referral{" "}
                         {referralCategory === "aslab_23"
                           ? "Aslab IR 23"
                           : "Aslab IR 24"}
                       </label>
-                      <select
+                      <Select
                         id="field-aslabCode"
                         name="aslab_code"
                         value={selectedAslabCode}
-                        onChange={(e) => {
-                          setSelectedAslabCode(e.target.value);
+                        onChange={(value) => {
+                          setSelectedAslabCode(value);
                           if (fieldErrors.aslabCode) {
                             setFieldErrors((prev) => {
                               const copy = { ...prev };
@@ -896,17 +891,16 @@ export function RegistrationForm() {
                             });
                           }
                         }}
-                        className="select-dark w-full rounded-[2px] border border-[#3a3a3a] px-3.5 py-2.5 text-base focus:border-[#76b900] sm:text-sm"
-                      >
-                        <option value="">Pilih kode referral…</option>
-                        {activeAslabList.map((aslab) => (
-                          <option key={aslab.code} value={aslab.code}>
-                            {aslab.code} — {aslab.name}
-                          </option>
-                        ))}
-                      </select>
+                        options={[
+                          { value: "", label: "Pilih kode referral…" },
+                          ...activeAslabList.map((aslab) => ({
+                            value: aslab.code,
+                            label: `${aslab.code} — ${aslab.name}`,
+                          })),
+                        ]}
+                      />
                       {fieldErrors.aslabCode && (
-                        <p className="mt-1.5 text-xs text-[#ff944d]">
+                        <p className="mt-1.5 text-xs text-alert-soft">
                           {fieldErrors.aslabCode}
                         </p>
                       )}
@@ -917,7 +911,7 @@ export function RegistrationForm() {
                     <div className="min-w-0">
                       <label
                         htmlFor="field-otherReferral"
-                        className="mb-1.5 block text-xs font-semibold text-[#e0e0da]"
+                        className="mb-1.5 block text-xs font-semibold text-mint-soft"
                       >
                         Keterangan (Opsional)
                       </label>
@@ -929,7 +923,7 @@ export function RegistrationForm() {
                         value={otherReferralText}
                         onChange={(e) => setOtherReferralText(e.target.value)}
                         placeholder="Teman, dosen, atau lainnya…"
-                        className="w-full rounded-[2px] border border-[#3a3a3a] bg-[#0a0a0a] px-3.5 py-2.5 text-base text-[#f4f4f1] placeholder:text-[#666666] focus:border-[#76b900] sm:text-sm"
+                        className="w-full rounded-[10px] border border-navy-4 bg-navy-1 px-3.5 py-2.5 text-base text-mint placeholder:text-muted-dim focus:border-neon sm:text-sm"
                       />
                     </div>
                   )}
@@ -947,7 +941,7 @@ export function RegistrationForm() {
                 <button
                   type="button"
                   onClick={handleContinueFromStep2}
-                  className="btn-nvidia-dark w-full px-6 py-3 text-sm sm:w-auto"
+                  className="btn-primary w-full px-6 py-3 text-sm sm:w-auto"
                 >
                   Lanjut ke Pembayaran
                 </button>
@@ -957,7 +951,7 @@ export function RegistrationForm() {
 
           {/* STEP 3: Pembayaran & Bukti */}
           {step === 3 && (
-            <section className="min-w-0 border border-[#2f2f2f] border-t-2 border-t-[#76b900] bg-[#111111] p-4 sm:p-7">
+            <section className="min-w-0 border border-navy-3 border-t-2 border-t-neon bg-navy-1 p-4 sm:p-7">
               <PaymentUpload
                 selectedPackage={selectedPackage}
                 paymentMethod={paymentMethod}
@@ -979,17 +973,17 @@ export function RegistrationForm() {
               {submitError && (
                 <div
                   role="alert"
-                  className="mt-5 flex items-start gap-2.5 border border-[#df6500] bg-[#211209] p-4 text-sm text-[#ffb884]"
+                  className="mt-5 flex items-start gap-2.5 border border-alert bg-alert-tint p-4 text-sm text-alert-soft"
                 >
                   <AlertCircle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#df6500]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-alert"
                     aria-hidden="true"
                   />
                   <span>{submitError}</span>
                 </div>
               )}
 
-              <div className="mt-6 grid grid-cols-1 gap-2.5 border-t border-[#262626] pt-5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
+              <div className="mt-6 grid grid-cols-1 gap-2.5 border-t border-navy-3 pt-5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
                 <button
                   type="button"
                   disabled={submitting}
@@ -1001,7 +995,7 @@ export function RegistrationForm() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-nvidia-dark w-full px-7 py-3 text-sm sm:w-auto"
+                  className="btn-primary w-full px-7 py-3 text-sm sm:w-auto"
                 >
                   {submitting ? (
                     <>
@@ -1023,37 +1017,37 @@ export function RegistrationForm() {
 
       {/* Right Sticky Summary Rail (4 cols) */}
       <aside className="min-w-0 lg:sticky lg:top-24 lg:col-span-4">
-        <div className="border border-[#2f2f2f] border-t-2 border-t-[#76b900] bg-[#111111] p-5 sm:p-6">
-          <div className="flex items-center gap-2 font-display text-sm font-bold text-[#f4f4f1]">
-            <Users className="h-4 w-4 text-[#76b900]" aria-hidden="true" />
+        <div className="border border-navy-3 border-t-2 border-t-neon bg-navy-1 p-5 sm:p-6">
+          <div className="flex items-center gap-2 font-sans text-sm font-bold text-mint">
+            <Users className="h-4 w-4 text-neon" aria-hidden="true" />
             <span>Ringkasan</span>
           </div>
 
-          <dl className="mt-4 divide-y divide-[#222222] border-y border-[#222222] text-sm">
+          <dl className="mt-4 divide-y divide-navy-2 border-y border-navy-2 text-sm">
             <div className="flex items-center justify-between gap-2 py-3">
-              <dt className="text-[#a7a7a7]">Paket</dt>
-              <dd className="font-semibold text-[#f4f4f1]">
+              <dt className="text-muted">Paket</dt>
+              <dd className="font-semibold text-mint">
                 {selectedPackage.label}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-2 py-3">
-              <dt className="text-[#a7a7a7]">Total Bayar</dt>
-              <dd className="font-mono text-lg font-semibold text-[#bff230] tabular-nums">
+              <dt className="text-muted">Total Bayar</dt>
+              <dd className="font-mono text-lg font-semibold text-neon-soft tabular-nums">
                 {formatRupiah(selectedPackage.price)}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-2 py-3">
-              <dt className="text-[#a7a7a7]">Pelaksanaan</dt>
-              <dd className="text-right text-xs text-[#e0e0da]">
+              <dt className="text-muted">Pelaksanaan</dt>
+              <dd className="text-right text-xs text-mint-soft">
                 Minggu, 10 Jan 2027
-                <span className="block font-mono text-[#a7a7a7] tabular-nums">
+                <span className="block font-mono text-muted tabular-nums">
                   {EVENT_INFO.timeRange}
                 </span>
               </dd>
             </div>
           </dl>
 
-          <p className="mt-4 text-xs leading-relaxed text-[#a7a7a7]">
+          <p className="mt-4 text-xs leading-relaxed text-muted">
             Verifikasi bukti bayar dilakukan Bendahara Lab IR maksimal 1x24 jam.
           </p>
         </div>

@@ -39,11 +39,11 @@ export function downloadRegistrationReceiptPdf(receipt: RegistrationReceipt): vo
   const margin = 18;
   const contentWidth = pageWidth - margin * 2;
 
-  // Black header chapter (#000000) with NVIDIA Green (#76b900) rule & corner square
-  doc.setFillColor(0, 0, 0);
+  // Header navy (#092d3d) dengan garis & kotak sudut hijau neon (#6feb35)
+  doc.setFillColor(9, 45, 61);
   doc.rect(0, 0, pageWidth, 40, "F");
 
-  doc.setFillColor(118, 185, 0);
+  doc.setFillColor(111, 235, 53);
   doc.rect(0, 40, pageWidth, 1.8, "F");
   doc.rect(margin, 10, 4, 4, "F");
 
@@ -54,7 +54,7 @@ export function downloadRegistrationReceiptPdf(receipt: RegistrationReceipt): vo
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
-  doc.setTextColor(210, 210, 210);
+  doc.setTextColor(198, 223, 222);
   doc.text(EVENT_INFO.name, margin, 23);
   doc.text(
     `${EVENT_INFO.themeTitle} — "${EVENT_INFO.themeQuote}"`,
@@ -62,7 +62,7 @@ export function downloadRegistrationReceiptPdf(receipt: RegistrationReceipt): vo
     29
   );
   doc.setFontSize(8.5);
-  doc.setTextColor(170, 170, 170);
+  doc.setTextColor(159, 194, 197);
   doc.text(
     `${EVENT_INFO.organizer}, ${EVENT_INFO.faculty}, ${EVENT_INFO.university}`,
     margin,
@@ -77,7 +77,7 @@ export function downloadRegistrationReceiptPdf(receipt: RegistrationReceipt): vo
   doc.setLineWidth(0.35);
   doc.rect(margin, y, contentWidth, 22, "FD");
 
-  doc.setFillColor(118, 185, 0);
+  doc.setFillColor(111, 235, 53);
   doc.rect(margin, y, 2, 22, "F");
 
   doc.setTextColor(117, 117, 117);
@@ -98,7 +98,7 @@ export function downloadRegistrationReceiptPdf(receipt: RegistrationReceipt): vo
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9.5);
-  doc.setTextColor(63, 133, 0);
+  doc.setTextColor(35, 117, 28);
   doc.text(receipt.status, margin + 128, y + 15);
 
   y += 30;
@@ -249,7 +249,9 @@ export function downloadRegistrationReceiptPdf(receipt: RegistrationReceipt): vo
     footerY
   );
   doc.text(
-    `Verifikasi pembayaran dilakukan maksimal 1x24 jam. Humas: ${EVENT_INFO.humas.name} (${EVENT_INFO.humas.phoneDisplay}).`,
+    `Verifikasi pembayaran dilakukan maksimal 1x24 jam. Humas: ${EVENT_INFO.humas.contacts
+      .map((contact) => `${contact.name} (${contact.phoneDisplay})`)
+      .join(" / ")}.`,
     margin,
     footerY + 4.5
   );

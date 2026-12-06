@@ -67,18 +67,20 @@ export const EVENT_INFO = {
     "Umum",
   ],
   humas: {
-    name: "Zahra Aulia",
     role: "Humas Workshop Lab IR 2027",
-    phoneDisplay: "0897-2156-080",
-    whatsappNumber: "628972156080",
+    email: "ir.lab@itpln.ac.id",
+    contacts: [
+      { id: "aisyah", name: "Aisyah", phoneDisplay: "0812-6859-5079", whatsappNumber: "6281268595079" },
+      { id: "azka", name: "Azka", phoneDisplay: "0815-4879-7406", whatsappNumber: "6281548797406" },
+    ],
   },
 } as const;
 
 export const SPEAKER_INFO = {
   name: "Irfan Chairur Rachman, S.Kom.",
-  role: "Tim Leader Research Div. Standarisasi",
+  role: "AI Engineer",
   organization: "PLN Icon Plus",
-  photoPath: "/images/speaker-placeholder.svg",
+  photoPath: "/images/pemateri.webp",
   summary:
     "Praktisi riset dan standarisasi di PLN Icon Plus yang berfokus pada pengolahan data teks, pemrosesan bahasa alami, serta penerapan sistem cerdas di lingkungan industri.",
 } as const;
@@ -281,6 +283,9 @@ export function getPackageById(id: string | null | undefined): TicketPackage {
   return TICKET_PACKAGES.find((pkg) => pkg.id === id) ?? TICKET_PACKAGES[0];
 }
 
-export function buildWhatsappUrl(message: string): string {
-  return `https://wa.me/${EVENT_INFO.humas.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export function buildWhatsappUrl(
+  message: string,
+  whatsappNumber: string = EVENT_INFO.humas.contacts[0].whatsappNumber
+): string {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

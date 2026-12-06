@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { SentimentLabSection } from "@/components/SentimentLabSection";
 import { TopicSection } from "@/components/TopicSection";
 import { SpeakerCard } from "@/components/SpeakerCard";
 import { RundownTimeline } from "@/components/RundownTimeline";
@@ -13,6 +14,7 @@ export default function HomePage() {
       <Navbar activePath="/" />
       <main id="konten-utama" className="flex-1">
         <Hero />
+        <SentimentLabSection />
         <TopicSection />
         <SpeakerCard />
         <RundownTimeline />
