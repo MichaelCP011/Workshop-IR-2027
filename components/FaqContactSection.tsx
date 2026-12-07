@@ -35,7 +35,7 @@ export function FaqContactSection() {
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left: Concise FAQ Accordion (7 cols) */}
           <div data-reveal className="min-w-0 lg:col-span-7">
-            <h2 className="font-display text-[1.45rem] leading-[1.15] font-bold text-ink sm:text-[1.95rem] lg:text-[2.5rem]">
+            <h2 className="font-sans text-[2rem] leading-[1.1] font-bold tracking-[-0.02em] text-ink sm:text-[2.75rem] lg:text-[3.5rem]">
               FAQ
             </h2>
 
@@ -94,7 +94,7 @@ export function FaqContactSection() {
                 <span>Narahubung (Humas)</span>
               </div>
 
-              <h3 className="mt-3 font-display text-xl font-bold text-mint sm:text-2xl">
+              <h3 className="mt-3 font-sans text-xl font-bold text-mint sm:text-2xl">
                 {humasContacts.map((contact) => contact.name).join(" & ")}
               </h3>
               <p className="mt-1 text-sm text-muted">
@@ -107,14 +107,14 @@ export function FaqContactSection() {
                     <div className="flex items-center justify-between gap-2 border border-navy-3 bg-navy-2 px-3.5 py-3 sm:px-4">
                       <div className="min-w-0">
                         <div className="text-xs text-muted">WhatsApp · {contact.name}</div>
-                        <div className="mt-0.5 truncate font-mono text-sm font-semibold text-mint tabular-nums sm:text-base">
+                        <div className="mt-0.5 truncate font-sans text-sm font-semibold text-mint tabular-nums sm:text-base">
                           {contact.phoneDisplay}
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleCopyPhone(contact.id, contact.phoneDisplay)}
-                        className="inline-flex items-center gap-1.5 rounded-[2px] border border-border-dark bg-navy-1 px-3 py-1.5 font-mono text-xs text-mint transition-colors duration-200 hover:border-neon"
+                        className="inline-flex items-center gap-1.5 rounded-[2px] border border-border-dark bg-navy-1 px-3 py-1.5 font-sans text-xs text-mint transition-colors duration-200 hover:border-neon"
                       >
                         {copiedId === contact.id ? (
                           <>

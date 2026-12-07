@@ -11,11 +11,9 @@ import {
   RefreshCw,
   Trash2,
   Upload,
-  Wallet,
 } from "lucide-react";
 import {
   BANK_ACCOUNTS,
-  EWALLET_ACCOUNTS,
   type PaymentMethodId,
   type TicketPackage,
 } from "@/lib/constants";
@@ -40,7 +38,6 @@ const PAYMENT_TABS: {
   icon: typeof Building2;
 }[] = [
   { id: "bank", label: "Transfer Bank", icon: Building2 },
-  { id: "ewallet", label: "E-Wallet", icon: Wallet },
   { id: "qris", label: "QRIS", icon: QrCode },
 ];
 
@@ -126,7 +123,7 @@ export function PaymentUpload({
             {selectedPackage.label}
           </div>
         </div>
-        <div className="font-mono text-2xl font-semibold text-neon-soft tabular-nums sm:text-3xl">
+        <div className="font-sans text-2xl font-semibold text-neon-soft tabular-nums sm:text-3xl">
           {formatRupiah(selectedPackage.price)}
         </div>
       </div>
@@ -139,7 +136,7 @@ export function PaymentUpload({
         <div
           role="tablist"
           aria-label="Metode pembayaran"
-          className="grid grid-cols-3 gap-1.5 sm:gap-2"
+          className="grid grid-cols-2 gap-1.5 sm:gap-2"
         >
           {PAYMENT_TABS.map((tab, idx) => {
             const Icon = tab.icon;
@@ -190,7 +187,7 @@ export function PaymentUpload({
                       <div className="font-sans text-sm font-bold text-mint">
                         {acc.bankName}
                       </div>
-                      <div className="mt-0.5 font-mono text-lg font-semibold text-neon-soft tabular-nums">
+                      <div className="mt-0.5 font-sans text-lg font-semibold text-neon-soft tabular-nums">
                         {acc.accountNumber}
                       </div>
                       <div className="text-xs text-muted">
@@ -200,7 +197,7 @@ export function PaymentUpload({
                     <button
                       type="button"
                       onClick={() => handleCopy(acc.id, acc.accountNumber)}
-                      className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-[2px] border border-border-dark bg-navy-1 px-3.5 py-2 font-mono text-xs text-mint transition-colors duration-200 hover:border-neon"
+                      className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-[2px] border border-border-dark bg-navy-1 px-3.5 py-2 font-sans text-xs text-mint transition-colors duration-200 hover:border-neon"
                     >
                       {isCopied ? (
                         <>
@@ -211,50 +208,6 @@ export function PaymentUpload({
                         <>
                           <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Salin Nomor</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-
-          {paymentMethod === "ewallet" && (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {EWALLET_ACCOUNTS.map((wallet) => {
-                const isCopied = copiedId === wallet.id;
-                return (
-                  <div
-                    key={wallet.id}
-                    className="flex items-center justify-between gap-3 border border-navy-3 bg-navy-2 p-4"
-                  >
-                    <div className="min-w-0">
-                      <div className="font-sans text-sm font-bold text-mint">
-                        {wallet.provider}
-                      </div>
-                      <div className="mt-0.5 font-mono text-base font-semibold text-neon-soft tabular-nums">
-                        {wallet.number}
-                      </div>
-                      <div className="text-xs text-muted">
-                        a.n. {wallet.accountHolder}
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(wallet.id, wallet.number)}
-                      aria-label={`Salin nomor ${wallet.provider}`}
-                      className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-[2px] border border-border-dark bg-navy-1 px-3 py-1.5 font-mono text-xs text-mint transition-colors duration-200 hover:border-neon"
-                    >
-                      {isCopied ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-neon-soft" aria-hidden="true" />
-                          <span>Tersalin</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Salin</span>
                         </>
                       )}
                     </button>
@@ -283,7 +236,7 @@ export function PaymentUpload({
                 </h4>
                 <p className="text-sm leading-relaxed text-muted">
                   Pindai kode QRIS dengan nominal{" "}
-                  <strong className="font-mono text-mint tabular-nums">
+                  <strong className="font-sans text-mint tabular-nums">
                     {formatRupiah(selectedPackage.price)}
                   </strong>
                   .
@@ -315,7 +268,7 @@ export function PaymentUpload({
           >
             Unggah Bukti Pembayaran (JPG / PNG)
           </label>
-          <span className="font-mono text-xs text-muted">
+          <span className="font-sans text-xs text-muted">
             Kompresi otomatis &lt; 300&nbsp;KB
           </span>
         </div>
@@ -388,14 +341,14 @@ export function PaymentUpload({
                 </div>
               </div>
               <div className="space-y-3 sm:col-span-7">
-                <div className="inline-flex items-center gap-1.5 rounded-[2px] border border-neon bg-neon-tint px-2.5 py-1 font-mono text-xs text-neon-soft">
+                <div className="inline-flex items-center gap-1.5 rounded-[2px] border border-neon bg-neon-tint px-2.5 py-1 font-sans text-xs text-neon-soft">
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Siap Dikirim</span>
                 </div>
-                <div className="break-words font-mono text-sm text-mint">
+                <div className="break-words font-sans text-sm text-mint">
                   {proof.fileName}
                 </div>
-                <dl className="grid grid-cols-2 gap-2 border-t border-navy-3 pt-3 font-mono text-xs">
+                <dl className="grid grid-cols-2 gap-2 border-t border-navy-3 pt-3 font-sans text-xs">
                   <div>
                     <dt className="text-muted-dim">Ukuran Asli</dt>
                     <dd className="mt-0.5 text-mint-soft tabular-nums">

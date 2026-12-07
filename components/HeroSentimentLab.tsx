@@ -129,7 +129,7 @@ export function HeroSentimentLab() {
           <div className={`border-l-2 ${accent.border} pl-3 sm:col-span-7`}>
             <div className="text-xs text-muted">Klasifikasi Sentimen</div>
             <div className="mt-0.5 flex flex-wrap items-baseline gap-2.5">
-              <span className={`font-display text-2xl font-bold ${accent.text}`}>
+              <span className={`font-sans text-2xl font-bold ${accent.text}`}>
                 {analysis.label}
               </span>
               <span className="font-mono text-xs text-mint-soft tabular-nums">

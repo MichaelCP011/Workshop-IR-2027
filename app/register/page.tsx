@@ -30,7 +30,7 @@ export default function RegisterPage() {
       <main id="konten-utama" className="flex-1">
         <div className="border-b border-navy-3 bg-navy-1">
           <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 sm:py-12">
-            <h1 className="font-display text-[1.5rem] leading-[1.15] font-bold text-mint sm:text-[2.15rem] lg:text-[2.65rem]">
+            <h1 className="font-sans text-[2rem] leading-[1.1] font-bold tracking-[-0.02em] text-mint sm:text-[2.75rem] lg:text-[3.5rem]">
               Pendaftaran Workshop 2027
             </h1>
             <p className="mt-2 max-w-[56ch] text-sm text-muted sm:text-base">

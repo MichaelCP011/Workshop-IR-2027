@@ -28,7 +28,8 @@ export function Footer() {
             </div>
 
             <p className="mt-4 max-w-[48ch] text-sm text-muted">
-              Minggu, 10 Januari 2027, {EVENT_INFO.timeRange} ({EVENT_INFO.platform}).
+              Minggu, 10 Januari 2027 {EVENT_INFO.timeRange}
+              <br />({EVENT_INFO.platform}).
             </p>
           </div>
 
@@ -99,7 +100,7 @@ export function Footer() {
 
         <div className="mt-6 flex flex-col justify-between gap-2 text-xs text-muted-dim sm:flex-row sm:items-center">
           <p>© 2027 {EVENT_INFO.organizer}, {EVENT_INFO.faculty} — {EVENT_INFO.university}.</p>
-          <p className="font-mono text-muted">Workshop Lab IR 2027 (WSIR27)</p>
+          <p className="font-sans text-muted">Workshop Lab IR 2027</p>
         </div>
       </div>
     </footer>

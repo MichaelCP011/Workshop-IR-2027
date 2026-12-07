@@ -12,10 +12,10 @@ export function RundownTimeline() {
     >
       <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <div data-reveal className="mb-7 flex flex-col justify-between gap-1.5 sm:mb-9 sm:flex-row sm:items-end">
-          <h2 className="font-display text-[1.4rem] leading-[1.16] font-bold text-ink sm:text-[1.95rem] lg:text-[2.5rem]">
+          <h2 className="font-sans text-[2rem] leading-[1.1] font-bold tracking-[-0.02em] text-ink sm:text-[2.75rem] lg:text-[3.5rem]">
             Rundown Inti
           </h2>
-          <p className="font-mono text-xs font-medium text-ink-muted tabular-nums sm:text-sm">
+          <p className="font-sans text-xs font-medium text-ink-muted tabular-nums sm:text-sm">
             {formattedDate}, {EVENT_INFO.timeRange}
           </p>
         </div>
@@ -29,19 +29,19 @@ export function RundownTimeline() {
                 data-reveal
                 className={`grid grid-cols-1 items-center gap-1.5 py-4 sm:py-5 md:grid-cols-12 md:gap-6 ${
                   isCore
-                    ? "border-l-[3px] border-l-neon bg-mint px-3.5 sm:px-5"
-                    : "px-2 sm:px-3"
-                }`}
+                    ? "border-l-[3px] border-l-neon bg-mint"
+                    : "border-l-[3px] border-l-transparent"
+                } px-3.5 sm:px-5`}
               >
                 <div className="flex items-center justify-between gap-2 md:col-span-4 md:justify-start">
-                  <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-ink tabular-nums sm:gap-2 sm:text-sm">
+                  <div className="flex items-center gap-1.5 font-sans text-xs font-semibold text-ink tabular-nums sm:gap-2 sm:text-sm">
                     <Clock
                       className="h-3.5 w-3.5 shrink-0 text-neon-ink"
                       aria-hidden="true"
                     />
                     <span>{item.time}</span>
                   </div>
-                  <span className="font-mono text-xs text-ink-muted tabular-nums md:hidden">
+                  <span className="font-sans text-xs text-ink-muted tabular-nums md:hidden">
                     {item.duration}
                   </span>
                 </div>
@@ -50,14 +50,9 @@ export function RundownTimeline() {
                   <h3 className="font-sans text-[0.95rem] font-bold text-ink sm:text-lg">
                     {item.title}
                   </h3>
-                  {item.tag && (
-                    <span className="rounded-[2px] border border-neon-ink bg-ink px-2 py-0.5 font-mono text-[11px] font-medium text-neon-soft">
-                      {item.tag}
-                    </span>
-                  )}
                 </div>
 
-                <div className="hidden font-mono text-xs text-ink-muted tabular-nums md:col-span-2 md:block md:text-right">
+                <div className="hidden font-sans text-xs text-ink-muted tabular-nums md:col-span-2 md:block md:text-right">
                   {item.duration}
                 </div>
               </li>

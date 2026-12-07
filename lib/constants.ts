@@ -1,5 +1,5 @@
-export type PackageId = "solo" | "trio" | "squad";
-export type PaymentMethodId = "bank" | "ewallet" | "qris";
+export type PackageId = "single" | "bestie" | "circle";
+export type PaymentMethodId = "bank" | "qris";
 export type ReferralCategoryId = "aslab_23" | "aslab_24" | "medsos" | "lainnya";
 
 export interface TicketPackage {
@@ -9,7 +9,6 @@ export interface TicketPackage {
   seats: number;
   price: number;
   savings: number;
-  pricePerPerson: number;
   tagline: string;
   recommended?: boolean;
 }
@@ -32,13 +31,6 @@ export interface BankAccount {
   id: string;
   bankName: string;
   accountNumber: string;
-  accountHolder: string;
-}
-
-export interface EWalletAccount {
-  id: string;
-  provider: string;
-  number: string;
   accountHolder: string;
 }
 
@@ -76,6 +68,35 @@ export const EVENT_INFO = {
   },
 } as const;
 
+export const ABOUT_WORKSHOP = {
+  headline: "Mengajari mesin membaca yang tersirat dari opini media sosial",
+  summary:
+    "Workshop Laboratorium Information Retrieval ITPLN ini memadukan teori dan praktikum langsung tentang Sentiment Analysis dengan Natural Language Processing (NLP): bagaimana komputer memahami opini, emosi, dan tren dari teks media sosial yang informal, penuh singkatan, dan kadang sarkastik.",
+  facts: [
+    { label: "Tanggal", value: "Minggu, 10 Januari 2027" },
+    { label: "Format", value: "Online via Zoom Meetings" },
+    { label: "Sesi inti", value: "Teori 90 mnt + Praktikum 120 mnt" },
+  ],
+  learn: [
+    {
+      title: "Dasar NLP & Sentiment Analysis",
+      detail: "Cara mesin memproses dan mengklasifikasikan opini serta emosi dari teks.",
+    },
+    {
+      title: "Tantangan teks media sosial",
+      detail: "Bahasa gaul, singkatan, emoji, negasi, hingga sarkasme.",
+    },
+    {
+      title: "Text preprocessing",
+      detail: "Case folding, tokenisasi, stopword, dan stemming dengan Sastrawi.",
+    },
+    {
+      title: "Praktik Python di Google Colab",
+      detail: "Mengolah komentar media sosial langsung, didampingi asisten lab.",
+    },
+  ],
+} as const;
+
 export const SPEAKER_INFO = {
   name: "Irfan Chairur Rachman, S.Kom.",
   role: "AI Engineer",
@@ -87,33 +108,30 @@ export const SPEAKER_INFO = {
 
 export const TICKET_PACKAGES: TicketPackage[] = [
   {
-    id: "solo",
-    name: "Solo",
-    label: "Solo (1 Orang)",
+    id: "single",
+    name: "Single",
+    label: "Single (1 Orang)",
     seats: 1,
     price: 35000,
     savings: 0,
-    pricePerPerson: 35000,
     tagline: "Pendaftaran individu dengan seluruh fasilitas peserta.",
   },
   {
-    id: "trio",
-    name: "Trio Bundle",
-    label: "Trio (3 Orang)",
+    id: "bestie",
+    name: "Bestie",
+    label: "Bestie (3 Orang)",
     seats: 3,
     price: 100000,
     savings: 5000,
-    pricePerPerson: 33333,
     tagline: "Satu transaksi untuk 3 peserta melalui 1 PIC.",
   },
   {
-    id: "squad",
-    name: "Squad Bundle",
-    label: "Squad (5 Orang)",
+    id: "circle",
+    name: "Circle",
+    label: "Circle (5 Orang)",
     seats: 5,
     price: 150000,
     savings: 25000,
-    pricePerPerson: 30000,
     tagline: "Tarif terhemat untuk 5 peserta dalam 1 transaksi.",
     recommended: true,
   },
@@ -188,7 +206,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: "bundle",
-    question: "Bagaimana pendaftaran paket Trio dan Squad?",
+    question: "Bagaimana pendaftaran paket Bestie dan Circle?",
     answer:
       "Cukup satu perwakilan (PIC) mengisi data seluruh anggota dan melakukan satu kali pembayaran.",
   },
@@ -239,43 +257,11 @@ export const ASLAB_ROSTER: Record<"aslab_23" | "aslab_24", AslabOption[]> = {
 
 export const BANK_ACCOUNTS: BankAccount[] = [
   {
-    id: "bca",
-    bankName: "Bank BCA",
-    accountNumber: "7025 1849 20",
-    accountHolder: "Zahra Aulia (Bendahara Lab IR)",
-  },
-  {
-    id: "mandiri",
-    bankName: "Bank Mandiri",
-    accountNumber: "1180 0142 8891 3",
-    accountHolder: "Zahra Aulia (Bendahara Lab IR)",
-  },
-];
-
-export const EWALLET_ACCOUNTS: EWalletAccount[] = [
-  {
-    id: "dana",
-    provider: "DANA",
-    number: "08972156080",
-    accountHolder: "Zahra Aulia",
-  },
-  {
-    id: "gopay",
-    provider: "GoPay",
-    number: "08972156080",
-    accountHolder: "Zahra Aulia",
-  },
-  {
-    id: "ovo",
-    provider: "OVO",
-    number: "08972156080",
-    accountHolder: "Zahra Aulia",
-  },
-  {
-    id: "shopeepay",
-    provider: "ShopeePay",
-    number: "08972156080",
-    accountHolder: "Zahra Aulia",
+    id: "seabank",
+    bankName: "SeaBank",
+    // TODO: ganti dengan nomor rekening SeaBank asli (saat ini DUMMY).
+    accountNumber: "0000 0000 0000",
+    accountHolder: "Hilda Maghfira Genansi (Bendahara Lab IR)",
   },
 ];
 

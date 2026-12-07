@@ -103,7 +103,7 @@ export function RegistrationForm() {
 
   useEffect(() => {
     const param = searchParams.get("paket");
-    if (param === "solo" || param === "trio" || param === "squad") {
+    if (param === "single" || param === "bestie" || param === "circle") {
       const pkg = getPackageById(param);
       setPackageId(pkg.id);
       setParticipants((prev) => resizeParticipants(prev, pkg.seats));
@@ -339,7 +339,7 @@ export function RegistrationForm() {
                 aria-hidden="true"
               />
               <div className="min-w-0">
-                <h2 className="font-display text-xl font-bold text-mint sm:text-2xl">
+                <h2 className="font-sans text-xl font-bold text-mint sm:text-2xl">
                   Pendaftaran Berhasil
                 </h2>
                 <p className="mt-1 text-xs text-muted sm:text-sm">
@@ -347,7 +347,7 @@ export function RegistrationForm() {
                 </p>
               </div>
             </div>
-            <span className="rounded-[2px] border border-teal bg-navy-1 px-3 py-1 font-mono text-xs font-medium text-mint">
+            <span className="rounded-[2px] border border-teal bg-navy-1 px-3 py-1 font-sans text-xs font-medium text-mint">
               Status: {receipt.status}
             </span>
           </div>
@@ -367,7 +367,7 @@ export function RegistrationForm() {
               <div className="text-xs text-muted">ID Pendaftaran</div>
               <div
                 translate="no"
-                className="mt-1 break-all font-mono text-2xl font-semibold tracking-tight text-neon-soft tabular-nums sm:text-3xl"
+                className="mt-1 break-all font-sans text-2xl font-semibold tracking-tight text-neon-soft tabular-nums sm:text-3xl"
               >
                 {receipt.regId}
               </div>
@@ -400,19 +400,19 @@ export function RegistrationForm() {
               <dt className="text-muted">Paket &amp; Total</dt>
               <dd className="font-semibold text-mint sm:col-span-2">
                 {receipt.paketLabel} —{" "}
-                <span className="font-mono text-neon-soft tabular-nums">
+                <span className="font-sans text-neon-soft tabular-nums">
                   {formatRupiah(receipt.totalBayar)}
                 </span>{" "}
                 ({receipt.metodeBayar})
               </dd>
             </div>
             <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3">
-              <dt className="text-muted">Ketua / PIC</dt>
+              <dt className="text-muted">Peserta 1</dt>
               <dd className="text-mint sm:col-span-2">
                 <div className="font-semibold">{receipt.picNama}</div>
                 <div className="mt-0.5 text-xs text-mint-soft">
                   {receipt.picEmail} (
-                  <span className="font-mono tabular-nums">{receipt.picWa}</span>)
+                  <span className="font-sans tabular-nums">{receipt.picWa}</span>)
                 </div>
               </dd>
             </div>
@@ -424,7 +424,7 @@ export function RegistrationForm() {
             </div>
             <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3">
               <dt className="text-muted">Waktu Tercatat</dt>
-              <dd className="font-mono text-xs text-mint-soft tabular-nums sm:col-span-2">
+              <dd className="font-sans text-xs text-mint-soft tabular-nums sm:col-span-2">
                 {receipt.timestamp}
               </dd>
             </div>
@@ -449,7 +449,7 @@ export function RegistrationForm() {
                     className="grid grid-cols-1 gap-1 px-4 py-3 text-sm sm:grid-cols-12 sm:items-center sm:gap-3"
                   >
                     <div className="flex items-baseline gap-2.5 sm:col-span-5">
-                      <span className="font-mono text-xs text-neon-soft tabular-nums">
+                      <span className="font-sans text-xs text-neon-soft tabular-nums">
                         {index + 1}.
                       </span>
                       <span className="font-semibold text-mint">
@@ -459,13 +459,13 @@ export function RegistrationForm() {
                     <div className="text-xs text-mint-soft sm:col-span-4">
                       {prodiLabel}
                       {p.nim ? (
-                        <span className="font-mono text-muted">
+                        <span className="font-sans text-muted">
                           {" "}
                           — {p.nim}
                         </span>
                       ) : null}
                     </div>
-                    <div className="truncate font-mono text-xs text-muted sm:col-span-3 sm:text-right">
+                    <div className="truncate font-sans text-xs text-muted sm:col-span-3 sm:text-right">
                       {p.email}
                     </div>
                   </li>
@@ -537,7 +537,7 @@ export function RegistrationForm() {
                         : "cursor-default border-navy-3 bg-navy-1 text-muted-dim"
                     }`}
                   >
-                    <div className="flex items-center justify-between font-mono text-[10px] sm:text-xs">
+                    <div className="flex items-center justify-between font-sans text-[10px] sm:text-xs">
                       <span
                         className={
                           isCurrent || isDone ? "text-neon-soft" : "text-muted-dim"
@@ -598,11 +598,11 @@ export function RegistrationForm() {
                               <span className="font-sans text-base font-bold text-mint sm:text-lg">
                                 {pkg.name}
                               </span>
-                              <span className="rounded-[2px] border border-navy-4 bg-navy-2 px-2 py-0.5 font-mono text-xs text-mint-soft tabular-nums">
+                              <span className="rounded-[2px] border border-navy-4 bg-navy-2 px-2 py-0.5 font-sans text-xs text-mint-soft tabular-nums">
                                 {pkg.seats} Peserta
                               </span>
                               {pkg.savings > 0 && (
-                                <span className="rounded-[2px] border border-neon bg-neon-tint px-2 py-0.5 font-mono text-xs text-neon-soft tabular-nums">
+                                <span className="rounded-[2px] border border-neon bg-neon-tint px-2 py-0.5 font-sans text-xs text-neon-soft tabular-nums">
                                   Hemat {formatRupiah(pkg.savings)}
                                 </span>
                               )}
@@ -614,11 +614,8 @@ export function RegistrationForm() {
                         </div>
 
                         <div className="flex items-baseline justify-between pl-7 sm:block sm:pl-0 sm:text-right">
-                          <div className="font-mono text-xl font-semibold text-mint tabular-nums sm:text-2xl">
+                          <div className="font-sans text-xl font-semibold text-mint tabular-nums sm:text-2xl">
                             {formatRupiah(pkg.price)}
-                          </div>
-                          <div className="font-mono text-xs text-muted tabular-nums">
-                            {formatRupiah(pkg.pricePerPerson)} / orang
                           </div>
                         </div>
                       </div>
@@ -658,11 +655,11 @@ export function RegistrationForm() {
                     <legend className="sr-only">Peserta {idx + 1}</legend>
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-navy-2 pb-3 sm:mb-5 sm:pb-3.5">
                       <div className="flex items-center gap-2.5">
-                        <span className="font-mono text-xs font-semibold text-neon-soft">
+                        <span className="font-sans text-xs font-semibold text-neon-soft">
                           {idx + 1}/{selectedPackage.seats}
                         </span>
                         <h3 className="font-sans text-base font-bold text-mint">
-                          {isPic ? "Ketua / PIC" : `Peserta ${idx + 1}`}
+                          {`Peserta ${idx + 1}`}
                         </h3>
                       </div>
                     </div>
@@ -739,7 +736,7 @@ export function RegistrationForm() {
                           placeholder={
                             prodiMeta?.isItpln ? "202331042…" : "Opsional…"
                           }
-                          className="w-full rounded-[10px] border border-navy-4 bg-navy-1 px-3.5 py-2.5 font-mono text-base text-mint placeholder:font-sans placeholder:text-muted-dim focus:border-neon sm:text-sm"
+                          className="w-full rounded-[10px] border border-navy-4 bg-navy-1 px-3.5 py-2.5 font-sans text-base text-mint placeholder:font-sans placeholder:text-muted-dim focus:border-neon sm:text-sm"
                         />
                         {fieldErrors[`p_${idx}_nim`] && (
                           <p className="mt-1.5 text-xs text-alert-soft">
@@ -825,7 +822,7 @@ export function RegistrationForm() {
                             updateParticipant(idx, "whatsapp", e.target.value)
                           }
                           placeholder="081234567890…"
-                          className="w-full rounded-[10px] border border-navy-4 bg-navy-1 px-3.5 py-2.5 font-mono text-base text-mint placeholder:font-sans placeholder:text-muted-dim focus:border-neon sm:text-sm"
+                          className="w-full rounded-[10px] border border-navy-4 bg-navy-1 px-3.5 py-2.5 font-sans text-base text-mint placeholder:font-sans placeholder:text-muted-dim focus:border-neon sm:text-sm"
                         />
                         {fieldErrors[`p_${idx}_whatsapp`] && (
                           <p className="mt-1.5 text-xs text-alert-soft">
@@ -1032,7 +1029,7 @@ export function RegistrationForm() {
             </div>
             <div className="flex items-center justify-between gap-2 py-3">
               <dt className="text-muted">Total Bayar</dt>
-              <dd className="font-mono text-lg font-semibold text-neon-soft tabular-nums">
+              <dd className="font-sans text-lg font-semibold text-neon-soft tabular-nums">
                 {formatRupiah(selectedPackage.price)}
               </dd>
             </div>
@@ -1040,7 +1037,7 @@ export function RegistrationForm() {
               <dt className="text-muted">Pelaksanaan</dt>
               <dd className="text-right text-xs text-mint-soft">
                 Minggu, 10 Jan 2027
-                <span className="block font-mono text-muted tabular-nums">
+                <span className="block font-sans text-muted tabular-nums">
                   {EVENT_INFO.timeRange}
                 </span>
               </dd>

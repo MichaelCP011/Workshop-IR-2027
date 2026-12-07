@@ -1,9 +1,3 @@
-const idrFormatter = new Intl.NumberFormat("id-ID", {
-  style: "currency",
-  currency: "IDR",
-  maximumFractionDigits: 0,
-});
-
 const numberFormatter = new Intl.NumberFormat("id-ID");
 
 const dateFormatter = new Intl.DateTimeFormat("id-ID", {
@@ -15,7 +9,7 @@ const dateFormatter = new Intl.DateTimeFormat("id-ID", {
 });
 
 export function formatRupiah(amount: number): string {
-  return idrFormatter.format(amount);
+  return `IDR ${numberFormatter.format(amount)}`;
 }
 
 export function formatNumber(value: number): string {

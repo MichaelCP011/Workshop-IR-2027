@@ -22,7 +22,7 @@ export function PricingCards() {
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Asymmetric Context Column (5 cols) */}
           <div data-reveal className="min-w-0 lg:col-span-5">
-            <h2 className="font-display text-[1.45rem] leading-[1.14] font-bold text-mint sm:text-[2rem] lg:text-[2.65rem]">
+            <h2 className="font-sans text-[2rem] leading-[1.1] font-bold tracking-[-0.02em] text-mint sm:text-[2.75rem] lg:text-[2.75rem] xl:text-[3rem]">
               Paket Pendaftaran (HTM)
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-muted sm:mt-3 sm:text-base">
@@ -49,7 +49,7 @@ export function PricingCards() {
             </div>
 
             <div className="glass mt-4 px-4 py-3 text-xs text-mint-soft">
-              Metode bayar: Transfer Bank, E-Wallet, dan QRIS.
+              Metode bayar: Transfer Bank dan QRIS.
             </div>
           </div>
 
@@ -71,11 +71,11 @@ export function PricingCards() {
                       <h3 className="font-sans text-lg font-bold text-mint sm:text-xl">
                         {pkg.name}
                       </h3>
-                      <span className="rounded-[2px] border border-navy-4 bg-navy-2 px-2 py-0.5 font-mono text-xs text-mint-soft tabular-nums">
+                      <span className="rounded-[2px] border border-navy-4 bg-navy-2 px-2 py-0.5 font-sans text-xs text-mint-soft tabular-nums">
                         {pkg.seats} Orang
                       </span>
                       {pkg.savings > 0 && (
-                        <span className="rounded-[2px] border border-neon bg-neon-tint px-2 py-0.5 font-mono text-xs text-neon-soft tabular-nums">
+                        <span className="rounded-[2px] border border-neon bg-neon-tint px-2 py-0.5 font-sans text-xs text-neon-soft tabular-nums">
                           Hemat {formatRupiah(pkg.savings)}
                         </span>
                       )}
@@ -87,11 +87,8 @@ export function PricingCards() {
 
                   <div className="flex flex-col items-stretch gap-3 border-t border-navy-3 pt-3.5 sm:items-end sm:border-t-0 sm:pt-0">
                     <div className="flex items-baseline justify-between gap-2 sm:block sm:text-right">
-                      <div className="font-mono text-xl font-semibold text-mint tabular-nums sm:text-2xl lg:text-3xl">
+                      <div className="font-sans text-xl font-semibold text-mint tabular-nums sm:text-2xl lg:text-3xl">
                         {formatRupiah(pkg.price)}
-                      </div>
-                      <div className="font-mono text-xs text-muted tabular-nums">
-                        {formatRupiah(pkg.pricePerPerson)} / peserta
                       </div>
                     </div>
 

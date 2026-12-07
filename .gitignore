@@ -34,3 +34,6 @@ next-env.d.ts
 .agents/
 skills-lock.json
 
+
+# dokumen internal panitia (jangan di-commit)
+/TOR_Workshop_IR_2027.docx

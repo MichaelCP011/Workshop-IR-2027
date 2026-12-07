@@ -28,10 +28,9 @@ interface RegisterPayload {
   };
 }
 
-const VALID_PACKAGES = new Set<PackageId>(["solo", "trio", "squad"]);
+const VALID_PACKAGES = new Set<PackageId>(["single", "bestie", "circle"]);
 const PAYMENT_LABELS: Record<PaymentMethodId, string> = {
   bank: "Transfer Bank",
-  ewallet: "E-Wallet",
   qris: "QRIS",
 };
 

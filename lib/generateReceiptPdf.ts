@@ -120,8 +120,8 @@ export function downloadRegistrationReceiptPdf(receipt: RegistrationReceipt): vo
     ["Total Pembayaran", formatRupiah(receipt.totalBayar)],
     ["Metode Pembayaran", receipt.metodeBayar],
     ["Sumber / Kode Referral", receipt.referralAslab],
-    ["Ketua / PIC", `${receipt.picNama} (${receipt.picWa})`],
-    ["Email PIC", receipt.picEmail],
+    ["Peserta 1", `${receipt.picNama} (${receipt.picWa})`],
+    ["Email Peserta 1", receipt.picEmail],
   ];
 
   doc.setDrawColor(220, 220, 220);
