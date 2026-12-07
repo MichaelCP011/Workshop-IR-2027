@@ -222,10 +222,10 @@ export function PaymentUpload({
               <div className="sm:col-span-5">
                 <div className="mx-auto max-w-[240px] border border-navy-4 bg-mint p-2.5">
                   <img
-                    src="/images/qris-placeholder.svg"
+                    src="/images/qris.jpg"
                     alt="Kode QRIS Pembayaran Workshop Lab IR 2027"
-                    width={240}
-                    height={286}
+                    width={671}
+                    height={856}
                     className="h-auto w-full"
                   />
                 </div>
@@ -242,8 +242,8 @@ export function PaymentUpload({
                   .
                 </p>
                 <a
-                  href="/images/qris-placeholder.svg"
-                  download="QRIS-Workshop-Lab-IR-2027.svg"
+                  href="/images/qris.jpg"
+                  download="QRIS-Workshop-Lab-IR-2027.jpg"
                   className="btn-primary px-4 py-2 text-xs uppercase tracking-[0.06em]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />

@@ -36,7 +36,6 @@ export interface BankAccount {
 
 export interface AslabOption {
   code: string;
-  name: string;
 }
 
 export const EVENT_INFO = {
@@ -240,18 +239,25 @@ export const REFERRAL_CATEGORIES: { id: ReferralCategoryId; label: string }[] = 
 
 export const ASLAB_ROSTER: Record<"aslab_23" | "aslab_24", AslabOption[]> = {
   aslab_23: [
-    { code: "IR23-01", name: "Michael Christia Putra" },
-    { code: "IR23-02", name: "Zahra Aulia" },
-    { code: "IR23-03", name: "Aslab IR 23 — Kode 03" },
-    { code: "IR23-04", name: "Aslab IR 23 — Kode 04" },
-    { code: "IR23-05", name: "Aslab IR 23 — Kode 05" },
+    { code: "IR27-RAM" },
+    { code: "IR27-JAH" },
+    { code: "IR27-MIC" },
+    { code: "IR27-BIN" },
+    { code: "IR27-ZAH" },
+    { code: "IR27-SUC" },
+    { code: "IR27-HIL" },
+    { code: "IR27-DAN" },
+    { code: "IR27-ZUL" },
   ],
   aslab_24: [
-    { code: "IR24-01", name: "Aslab IR 24 — Kode 01" },
-    { code: "IR24-02", name: "Aslab IR 24 — Kode 02" },
-    { code: "IR24-03", name: "Aslab IR 24 — Kode 03" },
-    { code: "IR24-04", name: "Aslab IR 24 — Kode 04" },
-    { code: "IR24-05", name: "Aslab IR 24 — Kode 05" },
+    { code: "IR27-JEN" },
+    { code: "IR27-AZK" },
+    { code: "IR27-JEP" },
+    { code: "IR27-DAV" },
+    { code: "IR27-ATH" },
+    { code: "IR27-AIS" },
+    { code: "IR27-ALE" },
+    { code: "IR27-KAM" },
   ],
 };
 
@@ -259,8 +265,7 @@ export const BANK_ACCOUNTS: BankAccount[] = [
   {
     id: "seabank",
     bankName: "SeaBank",
-    // TODO: ganti dengan nomor rekening SeaBank asli (saat ini DUMMY).
-    accountNumber: "0000 0000 0000",
+    accountNumber: "9016 8668 1357",
     accountHolder: "Hilda Maghfira Genansi (Bendahara Lab IR)",
   },
 ];

@@ -185,7 +185,7 @@ export function RegistrationForm() {
       const groupLabel =
         referralCategory === "aslab_23" ? "Aslab IR 23" : "Aslab IR 24";
       return found
-        ? `${groupLabel} — ${found.code} (${found.name})`
+        ? `${groupLabel} — ${found.code}`
         : groupLabel;
     }
     if (referralCategory === "medsos") return "Media Sosial";
@@ -892,7 +892,7 @@ export function RegistrationForm() {
                           { value: "", label: "Pilih kode referral…" },
                           ...activeAslabList.map((aslab) => ({
                             value: aslab.code,
-                            label: `${aslab.code} — ${aslab.name}`,
+                            label: aslab.code,
                           })),
                         ]}
                       />
