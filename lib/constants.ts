@@ -1,5 +1,5 @@
-export type PackageId = "single" | "bestie" | "circle";
-export type PaymentMethodId = "bank" | "qris";
+export type PackageId = "solo" | "trio" | "sirkel";
+export type PaymentMethodId = "bank" | "ewallet" | "qris";
 export type ReferralCategoryId = "aslab_23" | "aslab_24" | "medsos" | "lainnya";
 
 export interface TicketPackage {
@@ -125,9 +125,9 @@ export const TICKET_PACKAGES: TicketPackage[] = [
     tagline: "Satu transaksi untuk 3 peserta melalui 1 PIC.",
   },
   {
-    id: "circle",
-    name: "Circle",
-    label: "Circle (5 Orang)",
+    id: "sirkel",
+    name: "Sirkel Bundle",
+    label: "Sirkel (5 Orang)",
     seats: 5,
     price: 150000,
     savings: 25000,
