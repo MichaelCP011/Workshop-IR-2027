@@ -103,7 +103,7 @@ export function RegistrationForm() {
 
   useEffect(() => {
     const param = searchParams.get("paket");
-    if (param === "single" || param === "bestie" || param === "circle") {
+    if (param === "single" || param === "bestie" || param === "sirkel") {
       const pkg = getPackageById(param);
       setPackageId(pkg.id);
       setParticipants((prev) => resizeParticipants(prev, pkg.seats));

@@ -28,7 +28,7 @@ interface RegisterPayload {
   };
 }
 
-const VALID_PACKAGES = new Set<PackageId>(["single", "bestie", "circle"]);
+const VALID_PACKAGES = new Set<PackageId>(["single", "bestie", "sirkel"]);
 const PAYMENT_LABELS: Record<PaymentMethodId, string> = {
   bank: "Transfer Bank",
   qris: "QRIS",
@@ -185,12 +185,25 @@ export async function POST(request: Request) {
         redirect: "follow",
       });
 
-      if (!gasResponse.ok) {
+      const gasRawText = await gasResponse.text();
+      let gasData: { ok?: boolean; error?: string } | null = null;
+      try {
+        gasData = JSON.parse(gasRawText) as { ok?: boolean; error?: string };
+      } catch {
+        gasData = null;
+      }
+
+      if (!gasResponse.ok || !gasData?.ok) {
+        console.error("[/api/register] GAS webhook failed:", {
+          status: gasResponse.status,
+          bodyPreview: gasRawText.slice(0, 300),
+        });
         return NextResponse.json(
           {
             ok: false,
-            error:
-              "Server Google Sheets sedang sibuk. Tunggu beberapa saat lalu kirim ulang.",
+            error: gasData?.error
+              ? `Gagal menyimpan ke Google Sheets: ${gasData.error}`
+              : "Server Google Sheets menolak permintaan. Pastikan Web App Apps Script di-deploy dengan akses 'Anyone'.",
           },
           { status: 502 }
         );

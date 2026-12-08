@@ -1,5 +1,5 @@
-export type PackageId = "solo" | "trio" | "sirkel";
-export type PaymentMethodId = "bank" | "ewallet" | "qris";
+export type PackageId = "single" | "bestie" | "sirkel";
+export type PaymentMethodId = "bank" | "qris";
 export type ReferralCategoryId = "aslab_23" | "aslab_24" | "medsos" | "lainnya";
 
 export interface TicketPackage {
@@ -117,7 +117,7 @@ export const TICKET_PACKAGES: TicketPackage[] = [
   },
   {
     id: "bestie",
-    name: "Bestie",
+    name: "Paket Bestie",
     label: "Bestie (3 Orang)",
     seats: 3,
     price: 100000,
@@ -126,7 +126,7 @@ export const TICKET_PACKAGES: TicketPackage[] = [
   },
   {
     id: "sirkel",
-    name: "Sirkel Bundle",
+    name: "Paket Sirkel",
     label: "Sirkel (5 Orang)",
     seats: 5,
     price: 150000,
@@ -205,7 +205,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: "bundle",
-    question: "Bagaimana pendaftaran paket Bestie dan Circle?",
+    question: "Bagaimana pendaftaran paket Bestie dan Sirkel?",
     answer:
       "Cukup satu perwakilan (PIC) mengisi data seluruh anggota dan melakukan satu kali pembayaran.",
   },
