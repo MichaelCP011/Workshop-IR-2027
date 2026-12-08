@@ -11,9 +11,9 @@ Dokumen ini merupakan cetak biru teknis, fungsional, dan desain untuk website pe
 * **Penyelenggara:** Laboratorium Information Retrieval, Fakultas Telematika Energi (FTEN), Institut Teknologi PLN (ITPLN)
 * **Waktu Pelaksanaan:** Minggu, 10 Januari 2027 | 08.00 – 15.06 WIB
 * **Platform:** Online via Zoom Meetings
-* **Pemateri:** Irfan Chairur Rachman, S.Kom. *(Tim Leader Research Div. Standarisasi, PLN Icon Plus)*
+* **Pemateri:** Irfan Chairur Rachman, S.Kom. *(AI Engineer, PLN Icon Plus)*
 * **Target Peserta:** Mahasiswa aktif ITPLN (S1 Teknik Informatika, S1 Sistem Informasi, S1 Sains Data) & Umum.
-* **Narahubung (Humas):** Zahra Aulia — `0897-2156-080` (WhatsApp)
+* **Narahubung (Humas):** Aisyah — `0812-6859-5079` dan Azka — `0815-4879-7406` (WhatsApp) · Email: `ir.lab@itpln.ac.id`
 * **Paket Harga (HTM):**
   * **Solo (1 Orang):** Rp 35.000
   * **Trio Bundle (3 Orang):** Rp 100.000 *(Hemat Rp 5.000)*

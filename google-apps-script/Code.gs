@@ -59,8 +59,23 @@ function setupSheets() {
   sheetRekap.setFrozenRows(1);
 
   var sampleAslab = [
-    ["Aslab IR 23 — IR23-01 (Michael Christia Putra)"],
-    ["Aslab IR 23 — IR23-02 (Zahra Aulia)"],
+    ["Aslab IR 23 — IR27-RAM"],
+    ["Aslab IR 23 — IR27-JAH"],
+    ["Aslab IR 23 — IR27-MIC"],
+    ["Aslab IR 23 — IR27-BIN"],
+    ["Aslab IR 23 — IR27-ZAH"],
+    ["Aslab IR 23 — IR27-SUC"],
+    ["Aslab IR 23 — IR27-HIL"],
+    ["Aslab IR 23 — IR27-DAN"],
+    ["Aslab IR 23 — IR27-ZUL"],
+    ["Aslab IR 24 — IR27-JEN"],
+    ["Aslab IR 24 — IR27-AZK"],
+    ["Aslab IR 24 — IR27-JEP"],
+    ["Aslab IR 24 — IR27-DAV"],
+    ["Aslab IR 24 — IR27-ATH"],
+    ["Aslab IR 24 — IR27-AIS"],
+    ["Aslab IR 24 — IR27-ALE"],
+    ["Aslab IR 24 — IR27-KAM"],
   ];
   sheetRekap.getRange(2, 1, sampleAslab.length, 1).setValues(sampleAslab);
 

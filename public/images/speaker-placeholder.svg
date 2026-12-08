@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500" fill="none">
-  <rect width="500" height="500" fill="#121212" />
-  <g stroke="#242424" stroke-width="1">
+  <rect width="500" height="500" fill="#0c3649" />
+  <g stroke="#103f54" stroke-width="1">
     <line x1="0" y1="100" x2="500" y2="100" />
     <line x1="0" y1="200" x2="500" y2="200" />
     <line x1="0" y1="300" x2="500" y2="300" />
@@ -11,32 +11,32 @@
     <line x1="400" y1="0" x2="400" y2="500" />
   </g>
 
-  <path d="M36 52 V36 H52" stroke="#76b900" stroke-width="2" />
-  <path d="M448 36 H464 V52" stroke="#5e5e5e" stroke-width="1.5" />
-  <path d="M36 448 V464 H52" stroke="#5e5e5e" stroke-width="1.5" />
-  <path d="M448 464 H464 V448" stroke="#76b900" stroke-width="2" />
+  <path d="M36 52 V36 H52" stroke="#6feb35" stroke-width="2" />
+  <path d="M448 36 H464 V52" stroke="#2e6f80" stroke-width="1.5" />
+  <path d="M36 448 V464 H52" stroke="#2e6f80" stroke-width="1.5" />
+  <path d="M448 464 H464 V448" stroke="#6feb35" stroke-width="2" />
 
-  <text x="56" y="72" fill="#a7a7a7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" letter-spacing="1.5">
+  <text x="56" y="72" fill="#9fc2c5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" letter-spacing="1.5">
     KEYNOTE SPEAKER // WSIR27
   </text>
-  <rect x="56" y="84" width="64" height="2" fill="#76b900" />
+  <rect x="56" y="84" width="64" height="2" fill="#6feb35" />
 
-  <rect x="130" y="126" width="240" height="214" fill="#181818" stroke="#383838" stroke-width="1.5" />
-  <rect x="142" y="138" width="216" height="190" fill="#0d0d0d" stroke="#2c2c2c" stroke-width="1" />
-  <line x1="142" y1="292" x2="358" y2="292" stroke="#76b900" stroke-width="2" />
+  <rect x="130" y="126" width="240" height="214" fill="#103f54" stroke="#1c566e" stroke-width="1.5" />
+  <rect x="142" y="138" width="216" height="190" fill="#0c3649" stroke="#15495f" stroke-width="1" />
+  <line x1="142" y1="292" x2="358" y2="292" stroke="#6feb35" stroke-width="2" />
 
-  <text x="250" y="246" text-anchor="middle" fill="#f4f4f1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="74" font-weight="700" letter-spacing="-2">
+  <text x="250" y="246" text-anchor="middle" fill="#e2f3f2" font-family="ui-sans-serif, system-ui, sans-serif" font-size="74" font-weight="700" letter-spacing="-2">
     ICR
   </text>
-  <text x="250" y="317" text-anchor="middle" fill="#bff230" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" letter-spacing="2">
+  <text x="250" y="317" text-anchor="middle" fill="#a6f77a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" letter-spacing="2">
     PLN ICON PLUS
   </text>
 
-  <line x1="56" y1="382" x2="444" y2="382" stroke="#2c2c2c" stroke-width="1" />
-  <text x="56" y="412" fill="#f4f4f1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700">
+  <line x1="56" y1="382" x2="444" y2="382" stroke="#15495f" stroke-width="1" />
+  <text x="56" y="412" fill="#e2f3f2" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700">
     Irfan Chairur Rachman, S.Kom.
   </text>
-  <text x="56" y="436" fill="#a7a7a7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">
+  <text x="56" y="436" fill="#9fc2c5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">
     Tim Leader Research — Div. Standarisasi
   </text>
 </svg>

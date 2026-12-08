@@ -1,31 +1,80 @@
 @import "tailwindcss";
 
+/* Warna: palet dari desain promosi Workshop (Figma "PROJECT TYPOGRAPHY & COLOR")
+   Navy #092D3D · Teal #1FA4B1 · Neon #6FEB35 · Mint #E2F3F2
+   `static` supaya semua variabel selalu tersedia sebagai var(--color-*). */
+@theme static {
+  /* Brand */
+  --color-void: #092d3d; /* latar halaman (navy) */
+  --color-teal: #1fa4b1;
+  --color-aqua: #59deeb; /* inti cahaya di belakang pemateri */
+  --color-neon: #6feb35; /* aksen utama / CTA */
+  --color-neon-soft: #a6f77a; /* hover / highlight */
+  --color-neon-ink: #23751c; /* hijau gelap, untuk teks di latar terang */
+  --color-neon-tint: #0d3f3b; /* latar tipis bernuansa hijau-teal */
+  --color-mint: #e2f3f2; /* teks utama di latar gelap */
+  --color-mint-soft: #c6dfde;
+
+  /* Permukaan navy, dari paling dekat ke latar → paling terang */
+  --color-navy-1: #0c3649;
+  --color-navy-2: #103f54;
+  --color-navy-3: #15495f;
+  --color-navy-4: #1c566e;
+
+  /* Status error / peringatan (bukan oranye) */
+  --color-alert: #ff7b72;
+  --color-alert-soft: #ffb3ad;
+  --color-alert-tint: #3a1d29;
+
+  /* Latar terang (bila ada seksi terang) */
+  --color-paper: #e2f3f2;
+  --color-paper-surface: #cfe6e5;
+  --color-ink: #092d3d;
+  --color-ink-muted: #2f5560;
+
+  /* Netral struktural */
+  --color-muted: #9fc2c5;
+  --color-muted-dim: #7ea6aa;
+  --color-border-dark: #2e6f80;
+  --color-border-subtle: #15495f;
+  --color-border-light: #b9d5d4;
+}
+
+/* Steelfish — font judul (kondensed). Hanya Bold & Extra Bold yang dimuat.
+   size-adjust menyamakan ukuran visualnya, karena Steelfish tampak lebih kecil
+   dari ukuran nominalnya. Ubah angka ini bila judul terasa kurang/terlalu besar. */
+@font-face {
+  font-family: "Steelfish";
+  src: url("/fonts/Steelfish-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 112%;
+}
+
+@font-face {
+  font-family: "Steelfish";
+  src: url("/fonts/Steelfish-ExtraBold.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 112%;
+}
+
+/* Californian Signature — hanya untuk nama pemateri (gaya tanda tangan di poster). */
+@font-face {
+  font-family: "Californian Signature";
+  src: url("/fonts/CalifornianSignature.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme inline {
-  /* Core Palette — NVIDIA Power Green High-Contrast */
-  --color-void: #000000;
-  --color-obsidian: #1a1a1a;
-  --color-graphite: #262626;
-  --color-paper: #f4f4f1;
-  --color-paper-surface: #e9e9e3;
-  --color-ink: #0f100f;
-  --color-ink-muted: #474945;
-
-  /* Accent Tokens — Pure Signal, Never Large Surface Fill */
-  --color-nvidia: #76b900;
-  --color-nvidia-ink: #3c6100;
-  --color-lime-signal: #bff230;
-  --color-signal-orange: #df6500;
-  --color-signal-orange-ink: #a64900;
-
-  /* Structural Neutrals */
-  --color-muted: #a7a7a7;
-  --color-border-dark: #5e5e5e;
-  --color-border-subtle: #2c2c2c;
-  --color-border-light: #cecec7;
-
   /* Typography */
-  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-signature: "Californian Signature", "Brush Script MT", cursive;
+  --font-display: "Steelfish", "Oswald", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-lexend), "Lexend", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Sharp Engineered Radii */
@@ -39,13 +88,13 @@
   html {
     color-scheme: dark;
     background-color: var(--color-void);
-    color: #f4f4f1;
+    color: var(--color-mint);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     overflow-x: clip;
     max-width: 100%;
-    -webkit-tap-highlight-color: rgba(118, 185, 0, 0.2);
+    -webkit-tap-highlight-color: rgba(111, 235, 53, 0.2);
   }
 
   @media (pointer: fine) {
@@ -57,7 +106,7 @@
   body {
     font-family: var(--font-sans);
     background-color: var(--color-void);
-    color: #f4f4f1;
+    color: var(--color-mint);
     line-height: 1.6;
     overflow-x: clip;
     max-width: 100%;
@@ -71,7 +120,7 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: -0.025em;
+    letter-spacing: 0.01em;
     text-wrap: balance;
   }
 
@@ -88,51 +137,42 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-nvidia);
+    outline: 2px solid var(--color-neon);
     outline-offset: 2px;
-  }
-
-  select.select-dark {
-    background-color: #0a0a0a;
-    color: #f4f4f1;
-  }
-
-  select.select-dark option {
-    background-color: #141414;
-    color: #f4f4f1;
   }
 }
 
-/* Machined Buttons — 2px Solid NVIDIA Green Border, Sharp 2px Radius */
-.btn-nvidia-dark {
+/* Tombol — border neon 2px, sudut membulat seperti pita di poster */
+.btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  border: 2px solid var(--color-nvidia);
-  border-radius: 2px;
-  background-color: #000000;
-  color: #f4f4f1;
-  font-family: var(--font-display);
+  border: 2px solid var(--color-neon);
+  border-radius: 12px;
+  background-color: var(--color-void);
+  color: var(--color-mint);
+  font-family: var(--font-sans);
   font-weight: 700;
   letter-spacing: 0.01em;
-  transition-property: background-color, border-color, color, transform;
+  transition-property: background-color, border-color, color, transform, box-shadow;
   transition-duration: 200ms;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.btn-nvidia-dark:hover {
-  background-color: #142000;
-  border-color: var(--color-lime-signal);
+.btn-primary:hover {
+  background-color: var(--color-neon-tint);
+  border-color: var(--color-neon-soft);
   color: #ffffff;
+  box-shadow: 0 0 22px rgba(111, 235, 53, 0.35);
 }
 
-.btn-nvidia-dark:active {
+.btn-primary:active {
   transform: translateY(1px);
 }
 
-.btn-nvidia-dark:disabled {
+.btn-primary:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -144,23 +184,125 @@
   gap: 0.5rem;
   min-height: 44px;
   border: 1.5px solid var(--color-border-dark);
-  border-radius: 2px;
+  border-radius: 12px;
   background-color: transparent;
-  color: #f4f4f1;
-  font-family: var(--font-display);
-  font-weight: 600;
+  color: var(--color-mint);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.01em;
   transition-property: background-color, border-color, color, transform;
   transition-duration: 200ms;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-ghost-dark:hover {
-  border-color: #f4f4f1;
-  background-color: #1a1a1a;
+  border-color: var(--color-mint);
+  background-color: var(--color-navy-2);
 }
 
 .btn-ghost-dark:active {
   transform: translateY(1px);
+}
+
+/* ───────── Elemen desain dari poster ───────── */
+
+/* Kartu kaca buram: latar tembus pandang + garis tepi terang + sudut membulat */
+.glass {
+  border: 1px solid rgba(226, 243, 242, 0.16);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(226, 243, 242, 0.11), rgba(226, 243, 242, 0.03));
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 18px 40px -24px rgba(0, 0, 0, 0.6);
+}
+
+.glass-strong {
+  background: linear-gradient(135deg, rgba(226, 243, 242, 0.16), rgba(226, 243, 242, 0.05));
+}
+
+/* Pita hijau bercahaya ("Between the Lines"). Cahaya berdenyut lewat opacity saja (ringan). */
+.glow-pill {
+  position: relative;
+  isolation: isolate;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(166, 247, 122, 0.5);
+}
+
+.glow-pill::after {
+  content: "";
+  position: absolute;
+  inset: -4px -8px;
+  z-index: -1;
+  border-radius: 16px;
+  background: var(--color-neon);
+  filter: blur(16px);
+  opacity: 0.45;
+  animation: glowPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Kaca bergalur (fluted glass): pita vertikal halus, memudar ke satu sisi */
+.fluted {
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 0,
+    rgba(255, 255, 255, 0.02) 34px,
+    rgba(0, 0, 0, 0.22) 78px,
+    rgba(255, 255, 255, 0.1) 110px
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+}
+
+.fluted-rtl {
+  -webkit-mask-image: linear-gradient(270deg, transparent 0%, #000 55%);
+  mask-image: linear-gradient(270deg, transparent 0%, #000 55%);
+}
+
+/* Tirai teal di tepi seksi: lipatan kain dari gradien berulang, memudar ke dalam dan ke bawah */
+.curtain {
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 18%),
+    repeating-linear-gradient(
+      90deg,
+      #04242e 0,
+      #0b5361 18px,
+      #1fa4b1 34px,
+      #0d6573 50px,
+      #052d38 74px,
+      #04242e 92px
+    );
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%),
+    linear-gradient(180deg, #000 55%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, #000 0%, transparent 100%),
+    linear-gradient(180deg, #000 55%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.curtain-rtl {
+  transform: scaleX(-1);
+}
+
+/* Animasi masuk (GSAP): sembunyikan dulu hanya bila JS aktif dan gerak diizinkan.
+   Bila GSAP gagal dimuat, <Motion /> menampilkan kembali semuanya. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+  }
 }
 
 @keyframes heroReveal {
@@ -183,7 +325,8 @@
     scroll-behavior: auto;
   }
 
-  .hero-reveal {
+  .hero-reveal,
+  .glow-pill::after {
     animation: none;
   }
 

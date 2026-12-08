@@ -32,24 +32,27 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-[100] border-b border-[#262626] bg-void/95 backdrop-blur-sm shadow-[0_0_5px_rgba(0,0,0,0.3)]">
+    <header className="sticky top-0 z-[100] border-b border-navy-3 bg-void/95 backdrop-blur-sm shadow-[0_0_5px_rgba(0,0,0,0.3)]">
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 sm:h-[4.5rem] sm:px-6">
         <Link
           href="/"
-          className="group flex min-w-0 items-center gap-2.5 py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#76b900] sm:gap-3"
+          className="group flex min-w-0 items-center gap-2.5 py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon sm:gap-3"
         >
-          <span
-            aria-hidden="true"
-            className="block h-7 w-[3px] bg-[#76b900] transition-transform duration-200 group-hover:scale-y-110"
+          <img
+            src="/images/logos-lab.png"
+            alt=""
+            width={551}
+            height={146}
+            className="h-9 w-auto shrink-0 sm:h-10"
           />
-          <span className="flex flex-col leading-tight">
+          <span className="flex flex-col border-l border-navy-4 pl-2.5 leading-tight sm:pl-3">
             <span
               translate="no"
-              className="font-display text-base font-bold tracking-tight text-[#f4f4f1]"
+              className="font-sans text-sm font-bold tracking-[0.02em] text-mint sm:text-base"
             >
               {EVENT_INFO.shortName}
             </span>
-            <span className="font-mono text-[11px] text-[#a7a7a7]">
+            <span className="font-mono text-[11px] text-muted">
               Workshop&nbsp;2027
             </span>
           </span>
@@ -60,7 +63,7 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
             <Link
               key={item.href}
               href={item.href}
-              className="relative py-2 font-display text-xs font-bold uppercase tracking-[0.08em] text-[#d4d4ce] transition-colors duration-200 hover:text-white after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:scale-x-0 after:bg-[#76b900] after:transition-transform after:duration-200 hover:after:scale-x-100"
+              className="relative py-2 font-sans text-xs font-bold uppercase tracking-[0.08em] text-mint-soft transition-colors duration-200 hover:text-white after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:scale-x-0 after:bg-neon after:transition-transform after:duration-200 hover:after:scale-x-100"
             >
               {item.label}
             </Link>
@@ -78,7 +81,7 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
           ) : (
             <Link
               href="/register"
-              className="btn-nvidia-dark px-5 py-2 text-xs uppercase tracking-[0.06em]"
+              className="btn-primary px-5 py-2 text-xs uppercase tracking-[0.06em]"
             >
               Daftar Workshop
             </Link>
@@ -91,7 +94,7 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#3a3a3a] bg-[#111111] text-[#f4f4f1] transition-colors duration-200 hover:border-[#76b900] lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-navy-4 bg-navy-1 text-mint transition-colors duration-200 hover:border-neon lg:hidden"
         >
           {mobileOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -104,7 +107,7 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-[#262626] bg-[#0b0b0b] px-4 py-5 sm:px-6 lg:hidden overscroll-contain"
+          className="border-t border-navy-3 bg-navy-1 px-4 py-5 sm:px-6 lg:hidden overscroll-contain"
         >
           <nav aria-label="Navigasi seluler" className="flex flex-col">
             {NAV_LINKS.map((item) => (
@@ -112,7 +115,7 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="border-b border-[#1f1f1f] py-3.5 font-display text-sm font-bold uppercase tracking-[0.08em] text-[#f4f4f1] transition-colors duration-200 hover:text-[#bff230]"
+                className="border-b border-navy-2 py-3.5 font-sans text-sm font-bold uppercase tracking-[0.08em] text-mint transition-colors duration-200 hover:text-neon-soft"
               >
                 {item.label}
               </Link>
@@ -130,7 +133,7 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
                 <Link
                   href="/register"
                   onClick={() => setMobileOpen(false)}
-                  className="btn-nvidia-dark w-full px-5 py-3 text-xs uppercase tracking-[0.06em]"
+                  className="btn-primary w-full px-5 py-3 text-xs uppercase tracking-[0.06em]"
                 >
                   Daftar Workshop
                 </Link>
