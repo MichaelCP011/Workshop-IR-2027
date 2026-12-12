@@ -6,7 +6,7 @@ import { Menu, X } from "lucide-react";
 import { EVENT_INFO } from "@/lib/constants";
 
 interface NavbarProps {
-  activePath?: "/" | "/register";
+  activePath?: "/" | "/register" | "/zoom";
 }
 
 const NAV_LINKS = [
@@ -71,7 +71,7 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
         </nav>
 
         <div className="hidden items-center lg:flex">
-          {activePath === "/register" ? (
+          {activePath !== "/" ? (
             <Link
               href="/"
               className="btn-ghost-dark px-4 py-2 text-xs uppercase tracking-[0.06em]"
@@ -121,7 +121,7 @@ export function Navbar({ activePath = "/" }: NavbarProps) {
               </Link>
             ))}
             <div className="pt-5">
-              {activePath === "/register" ? (
+              {activePath !== "/" ? (
                 <Link
                   href="/"
                   onClick={() => setMobileOpen(false)}

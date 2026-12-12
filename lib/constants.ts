@@ -38,6 +38,18 @@ export interface AslabOption {
   code: string;
 }
 
+export type ZoomRoleId = "peserta";
+
+export interface ZoomBackgroundItem {
+  id: ZoomRoleId;
+  role: string;
+  title: string;
+  description: string;
+  imagePath: string;
+  downloadFileName: string;
+  namingFormat: string;
+}
+
 export const EVENT_INFO = {
   shortName: "Lab IR ITPLN",
   name: "Workshop Laboratorium Information Retrieval 2027",
@@ -59,7 +71,7 @@ export const EVENT_INFO = {
   ],
   humas: {
     role: "Humas Workshop Lab IR 2027",
-    email: "ir.lab@itpln.ac.id",
+    email: "lab.ir@itpln.ac.id",
     contacts: [
       { id: "aisyah", name: "Aisyah", phoneDisplay: "0812-6859-5079", whatsappNumber: "6281268595079" },
       { id: "azka", name: "Azka", phoneDisplay: "0815-4879-7406", whatsappNumber: "6281548797406" },
@@ -241,7 +253,7 @@ export const ASLAB_ROSTER: Record<"aslab_23" | "aslab_24", AslabOption[]> = {
   aslab_23: [
     { code: "IR27-RAM" },
     { code: "IR27-JAH" },
-    { code: "IR27-MIC" },
+    { code: "IR27-PTR" },
     { code: "IR27-BIN" },
     { code: "IR27-ZAH" },
     { code: "IR27-SUC" },
@@ -267,6 +279,39 @@ export const BANK_ACCOUNTS: BankAccount[] = [
     bankName: "SeaBank",
     accountNumber: "9016 8668 1357",
     accountHolder: "Hilda Maghfira Genansi (Bendahara Lab IR)",
+  },
+];
+
+/**
+ * Konfigurasi halaman tersembunyi /zoom.
+ * Isi `joinUrl`, `meetingId`, dan `passcode` ketika tautan Zoom resmi sudah tersedia.
+ * Biarkan kosong ("") untuk menampilkan status placeholder "Menyusul".
+ */
+export const ZOOM_ROOM = {
+  joinUrl: "https://us05web.zoom.us/j/85459100922?pwd=Sz9EbgyYvWCGmG5Ms0FcBCOFY3Heag.1",
+  meetingId: "854 5910 0922",
+  passcode: "Sz9EbgyYvWCGmG5Ms0FcBCOFY3Heag",
+  openGate: "08.00 WIB",
+  dateLabel: "Minggu, 10 Januari 2027",
+  timeRange: EVENT_INFO.timeRange,
+  note: "Tautan Zoom Meetings sedang dipersiapkan panitia dan akan diaktifkan di halaman ini menjelang pelaksanaan.",
+} as const;
+
+/**
+ * Lokasi file Virtual Background Zoom (PNG 1920x1080):
+ * - public/images/zoom-bg/bg-pemateri.png
+ * - public/images/zoom-bg/bg-guest.png
+ * - public/images/zoom-bg/bg-peserta.png
+ */
+export const ZOOM_BACKGROUNDS: ZoomBackgroundItem[] = [
+  {
+    id: "peserta",
+    role: "Peserta",
+    title: "Background Peserta",
+    description: "Digunakan seluruh peserta workshop selama sesi berlangsung dan dokumentasi.",
+    imagePath: "/images/zoom-bg/bg-peserta.png",
+    downloadFileName: "BG-Peserta-Workshop.png",
+    namingFormat: "Peserta_Nama Lengkap",
   },
 ];
 
