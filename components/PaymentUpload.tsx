@@ -125,12 +125,12 @@ export function PaymentUpload({
           <div className="mt-0.5 font-sans text-base font-bold text-mint sm:text-lg">
             {selectedPackage.label}
           </div>
-          {pricing.hasDiscount && pricing.pricePerSeat !== null && (
+          {pricing.hasDiscount && (
             <div className="mt-1 inline-flex flex-wrap items-center gap-1.5 rounded-[2px] border border-neon/60 bg-navy-1/80 px-2 py-0.5 text-[11px] font-medium text-neon-soft">
               <span>{pricing.discountLabel}</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">
-                {formatRupiah(pricing.pricePerSeat)}/orang
+                -{formatRupiah(pricing.discountAmount)}
               </span>
             </div>
           )}
@@ -256,7 +256,7 @@ export function PaymentUpload({
                 <p className="text-sm leading-relaxed text-muted">
                   Pindai kode QRIS dengan nominal{" "}
                   <strong className="font-sans text-mint tabular-nums">
-                    {formatRupiah(selectedPackage.price)}
+                    {formatRupiah(pricing.finalPrice)}
                   </strong>
                   .
                 </p>

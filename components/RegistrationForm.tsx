@@ -1021,29 +1021,28 @@ export function RegistrationForm() {
                     </div>
                   )}
 
-                  {selectedPricing.hasDiscount &&
-                    selectedPricing.pricePerSeat !== null && (
-                      <div className="flex flex-wrap items-center justify-between gap-2 border border-neon/60 bg-neon-tint px-4 py-3 text-xs sm:col-span-2">
-                        <div className="text-mint">
-                          <strong className="font-semibold text-neon-soft">
-                            Diskon {selectedPricing.discountLabel} aktif!
-                          </strong>{" "}
-                          Tarif khusus{" "}
-                          <span className="font-semibold tabular-nums">
-                            {formatRupiah(selectedPricing.pricePerSeat)}/orang
-                          </span>{" "}
-                          ({selectedPackage.seats} peserta).
-                        </div>
-                        <div className="flex items-baseline gap-2 font-sans tabular-nums">
-                          <span className="text-muted line-through">
-                            {formatRupiah(selectedPricing.originalPrice)}
-                          </span>
-                          <span className="text-sm font-bold text-neon-soft">
-                            {formatRupiah(selectedPricing.finalPrice)}
-                          </span>
-                        </div>
+                  {selectedPricing.hasDiscount && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 border border-neon/60 bg-neon-tint px-4 py-3 text-xs sm:col-span-2">
+                      <div className="text-mint">
+                        <strong className="font-semibold text-neon-soft">
+                          Diskon {selectedPricing.discountLabel} aktif!
+                        </strong>{" "}
+                        Potongan{" "}
+                        <span className="font-semibold tabular-nums">
+                          -{formatRupiah(selectedPricing.discountAmount)}
+                        </span>{" "}
+                        untuk paket {selectedPackage.name}.
                       </div>
-                    )}
+                      <div className="flex items-baseline gap-2 font-sans tabular-nums">
+                        <span className="text-muted line-through">
+                          {formatRupiah(selectedPricing.originalPrice)}
+                        </span>
+                        <span className="text-sm font-bold text-neon-soft">
+                          {formatRupiah(selectedPricing.finalPrice)}
+                        </span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -1161,18 +1160,17 @@ export function RegistrationForm() {
                 </div>
               </dd>
             </div>
-            {selectedPricing.hasDiscount &&
-              selectedPricing.pricePerSeat !== null && (
-                <div className="flex items-center justify-between gap-2 py-3">
-                  <dt className="text-muted">Diskon</dt>
-                  <dd className="text-right text-xs font-semibold text-neon-soft">
-                    {selectedPricing.discountLabel}
-                    <span className="block font-sans font-normal text-mint-soft tabular-nums">
-                      {formatRupiah(selectedPricing.pricePerSeat)}/orang
-                    </span>
-                  </dd>
-                </div>
-              )}
+            {selectedPricing.hasDiscount && (
+              <div className="flex items-center justify-between gap-2 py-3">
+                <dt className="text-muted">Diskon</dt>
+                <dd className="text-right text-xs font-semibold text-neon-soft">
+                  {selectedPricing.discountLabel}
+                  <span className="block font-sans font-normal text-mint-soft tabular-nums">
+                    -{formatRupiah(selectedPricing.discountAmount)}
+                  </span>
+                </dd>
+              </div>
+            )}
             <div className="flex items-center justify-between gap-2 py-3">
               <dt className="text-muted">Pelaksanaan</dt>
               <dd className="text-right text-xs text-mint-soft">
