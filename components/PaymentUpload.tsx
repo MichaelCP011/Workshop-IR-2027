@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import {
   BANK_ACCOUNTS,
+  type PackagePricing,
   type PaymentMethodId,
   type TicketPackage,
 } from "@/lib/constants";
@@ -25,6 +26,7 @@ import {
 
 interface PaymentUploadProps {
   selectedPackage: TicketPackage;
+  pricing: PackagePricing;
   paymentMethod: PaymentMethodId;
   onPaymentMethodChange: (method: PaymentMethodId) => void;
   proof: CompressedImageResult | null;
@@ -43,6 +45,7 @@ const PAYMENT_TABS: {
 
 export function PaymentUpload({
   selectedPackage,
+  pricing,
   paymentMethod,
   onPaymentMethodChange,
   proof,
@@ -122,9 +125,25 @@ export function PaymentUpload({
           <div className="mt-0.5 font-sans text-base font-bold text-mint sm:text-lg">
             {selectedPackage.label}
           </div>
+          {pricing.hasDiscount && pricing.pricePerSeat !== null && (
+            <div className="mt-1 inline-flex flex-wrap items-center gap-1.5 rounded-[2px] border border-neon/60 bg-navy-1/80 px-2 py-0.5 text-[11px] font-medium text-neon-soft">
+              <span>{pricing.discountLabel}</span>
+              <span aria-hidden="true">·</span>
+              <span className="tabular-nums">
+                {formatRupiah(pricing.pricePerSeat)}/orang
+              </span>
+            </div>
+          )}
         </div>
-        <div className="font-sans text-2xl font-semibold text-neon-soft tabular-nums sm:text-3xl">
-          {formatRupiah(selectedPackage.price)}
+        <div className="text-left sm:text-right">
+          {pricing.hasDiscount && (
+            <div className="font-sans text-sm text-muted line-through tabular-nums">
+              {formatRupiah(pricing.originalPrice)}
+            </div>
+          )}
+          <div className="font-sans text-2xl font-semibold text-neon-soft tabular-nums sm:text-3xl">
+            {formatRupiah(pricing.finalPrice)}
+          </div>
         </div>
       </div>
 

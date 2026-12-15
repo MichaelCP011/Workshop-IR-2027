@@ -15,9 +15,11 @@ import {
 import {
   ASLAB_ROSTER,
   EVENT_INFO,
+  MATAKULIAH_REFERRALS,
   PRODI_OPTIONS,
   REFERRAL_CATEGORIES,
   TICKET_PACKAGES,
+  calculatePackagePricing,
   getPackageById,
   type PackageId,
   type PaymentMethodId,
@@ -81,10 +83,11 @@ export function RegistrationForm() {
     resizeParticipants([], initialPkg.seats)
   );
 
-  // Cascading referral: Aslab IR 23 | Aslab IR 24 | Media Sosial | Lainnya
+  // Cascading referral: Aslab IR 23 | Aslab IR 24 | Matakuliah | Media Sosial | Lainnya
   const [referralCategory, setReferralCategory] =
     useState<ReferralCategoryId>("aslab_23");
   const [selectedAslabCode, setSelectedAslabCode] = useState<string>("");
+  const [selectedMatakuliahCode, setSelectedMatakuliahCode] = useState<string>("");
   const [otherReferralText, setOtherReferralText] = useState<string>("");
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>("qris");
@@ -146,10 +149,12 @@ export function RegistrationForm() {
   const handleCategoryChange = (next: ReferralCategoryId) => {
     setReferralCategory(next);
     setSelectedAslabCode("");
+    setSelectedMatakuliahCode("");
     setOtherReferralText("");
     setFieldErrors((prev) => {
       const copy = { ...prev };
       delete copy.aslabCode;
+      delete copy.matakuliahCode;
       return copy;
     });
   };
@@ -176,8 +181,20 @@ export function RegistrationForm() {
 
   const isAslabCategory =
     referralCategory === "aslab_23" || referralCategory === "aslab_24";
+  const isMatakuliahCategory = referralCategory === "matakuliah";
 
   const activeAslabList = isAslabCategory ? ASLAB_ROSTER[referralCategory] : [];
+
+  const activeReferralCode = isMatakuliahCategory
+    ? selectedMatakuliahCode
+    : isAslabCategory
+    ? selectedAslabCode
+    : "";
+
+  const selectedPricing = useMemo(
+    () => calculatePackagePricing(selectedPackage, activeReferralCode),
+    [selectedPackage, activeReferralCode]
+  );
 
   const resolvedReferral = useMemo(() => {
     if (isAslabCategory) {
@@ -188,12 +205,20 @@ export function RegistrationForm() {
         ? `${groupLabel} — ${found.code}`
         : groupLabel;
     }
+    if (isMatakuliahCategory) {
+      const found = MATAKULIAH_REFERRALS.find(
+        (m) => m.code === selectedMatakuliahCode
+      );
+      return found ? `Matakuliah — ${found.label}` : "Matakuliah";
+    }
     if (referralCategory === "medsos") return "Media Sosial";
     return otherReferralText.trim() || "Lainnya";
   }, [
     isAslabCategory,
+    isMatakuliahCategory,
     activeAslabList,
     selectedAslabCode,
+    selectedMatakuliahCode,
     referralCategory,
     otherReferralText,
   ]);
@@ -225,6 +250,10 @@ export function RegistrationForm() {
 
     if (isAslabCategory && !selectedAslabCode) {
       errors["aslabCode"] = "Pilih kode referral Aslab terkait.";
+    }
+
+    if (isMatakuliahCategory && !selectedMatakuliahCode) {
+      errors["matakuliahCode"] = "Pilih kode referral matakuliah terkait.";
     }
 
     setFieldErrors(errors);
@@ -274,6 +303,8 @@ export function RegistrationForm() {
         body: JSON.stringify({
           packageId,
           paymentMethod,
+          referralCategory,
+          referralCode: activeReferralCode,
           referralAslab: resolvedReferral,
           participants: participants.map((p) => ({
             nama: p.nama.trim(),
@@ -400,6 +431,11 @@ export function RegistrationForm() {
               <dt className="text-muted">Paket &amp; Total</dt>
               <dd className="font-semibold text-mint sm:col-span-2">
                 {receipt.paketLabel} —{" "}
+                {receipt.hargaNormal && receipt.hargaNormal > receipt.totalBayar && (
+                  <span className="mr-1.5 font-sans text-xs font-normal text-muted line-through tabular-nums">
+                    {formatRupiah(receipt.hargaNormal)}
+                  </span>
+                )}
                 <span className="font-sans text-neon-soft tabular-nums">
                   {formatRupiah(receipt.totalBayar)}
                 </span>{" "}
@@ -574,6 +610,10 @@ export function RegistrationForm() {
                 <legend className="sr-only">Pilihan Paket HTM</legend>
                 {TICKET_PACKAGES.map((pkg) => {
                   const selected = packageId === pkg.id;
+                  const pkgPricing = calculatePackagePricing(
+                    pkg,
+                    activeReferralCode
+                  );
                   return (
                     <label
                       key={pkg.id}
@@ -601,10 +641,17 @@ export function RegistrationForm() {
                               <span className="rounded-[2px] border border-navy-4 bg-navy-2 px-2 py-0.5 font-sans text-xs text-mint-soft tabular-nums">
                                 {pkg.seats} Peserta
                               </span>
-                              {pkg.savings > 0 && (
+                              {pkgPricing.hasDiscount ? (
                                 <span className="rounded-[2px] border border-neon bg-neon-tint px-2 py-0.5 font-sans text-xs text-neon-soft tabular-nums">
-                                  Hemat {formatRupiah(pkg.savings)}
+                                  {pkgPricing.discountLabel} · Hemat{" "}
+                                  {formatRupiah(pkgPricing.discountAmount)}
                                 </span>
+                              ) : (
+                                pkg.savings > 0 && (
+                                  <span className="rounded-[2px] border border-neon bg-neon-tint px-2 py-0.5 font-sans text-xs text-neon-soft tabular-nums">
+                                    Hemat {formatRupiah(pkg.savings)}
+                                  </span>
+                                )
                               )}
                             </div>
                             <p className="mt-1 text-xs text-muted">
@@ -613,9 +660,20 @@ export function RegistrationForm() {
                           </div>
                         </div>
 
-                        <div className="flex items-baseline justify-between pl-7 sm:block sm:pl-0 sm:text-right">
-                          <div className="font-sans text-xl font-semibold text-mint tabular-nums sm:text-2xl">
-                            {formatRupiah(pkg.price)}
+                        <div className="flex flex-col items-start pl-7 sm:items-end sm:pl-0 sm:text-right">
+                          {pkgPricing.hasDiscount && (
+                            <div className="font-sans text-xs text-muted line-through tabular-nums sm:text-sm">
+                              {formatRupiah(pkgPricing.originalPrice)}
+                            </div>
+                          )}
+                          <div
+                            className={`font-sans text-xl font-semibold tabular-nums sm:text-2xl ${
+                              pkgPricing.hasDiscount
+                                ? "text-neon-soft"
+                                : "text-mint"
+                            }`}
+                          >
+                            {formatRupiah(pkgPricing.finalPrice)}
                           </div>
                         </div>
                       </div>
@@ -838,7 +896,7 @@ export function RegistrationForm() {
               {/* Simplified Cascading Referral Card */}
               <div className="min-w-0 border border-navy-3 bg-navy-1 p-4 sm:p-6">
                 <h3 className="font-sans text-base font-bold text-mint">
-                  Sumber Informasi / Kode Referral Aslab
+                  Sumber Informasi / Kode Referral
                 </h3>
 
                 <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -904,6 +962,44 @@ export function RegistrationForm() {
                     </div>
                   )}
 
+                  {isMatakuliahCategory && (
+                    <div className="min-w-0">
+                      <label
+                        htmlFor="field-matakuliahCode"
+                        className="mb-1.5 block text-xs font-semibold text-mint-soft"
+                      >
+                        Kode Referral Matakuliah
+                      </label>
+                      <Select
+                        id="field-matakuliahCode"
+                        name="matakuliah_code"
+                        value={selectedMatakuliahCode}
+                        onChange={(value) => {
+                          setSelectedMatakuliahCode(value);
+                          if (fieldErrors.matakuliahCode) {
+                            setFieldErrors((prev) => {
+                              const copy = { ...prev };
+                              delete copy.matakuliahCode;
+                              return copy;
+                            });
+                          }
+                        }}
+                        options={[
+                          { value: "", label: "Pilih kode referral matakuliah…" },
+                          ...MATAKULIAH_REFERRALS.map((mk) => ({
+                            value: mk.code,
+                            label: mk.label,
+                          })),
+                        ]}
+                      />
+                      {fieldErrors.matakuliahCode && (
+                        <p className="mt-1.5 text-xs text-alert-soft">
+                          {fieldErrors.matakuliahCode}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
                   {referralCategory === "lainnya" && (
                     <div className="min-w-0">
                       <label
@@ -924,6 +1020,30 @@ export function RegistrationForm() {
                       />
                     </div>
                   )}
+
+                  {selectedPricing.hasDiscount &&
+                    selectedPricing.pricePerSeat !== null && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 border border-neon/60 bg-neon-tint px-4 py-3 text-xs sm:col-span-2">
+                        <div className="text-mint">
+                          <strong className="font-semibold text-neon-soft">
+                            Diskon {selectedPricing.discountLabel} aktif!
+                          </strong>{" "}
+                          Tarif khusus{" "}
+                          <span className="font-semibold tabular-nums">
+                            {formatRupiah(selectedPricing.pricePerSeat)}/orang
+                          </span>{" "}
+                          ({selectedPackage.seats} peserta).
+                        </div>
+                        <div className="flex items-baseline gap-2 font-sans tabular-nums">
+                          <span className="text-muted line-through">
+                            {formatRupiah(selectedPricing.originalPrice)}
+                          </span>
+                          <span className="text-sm font-bold text-neon-soft">
+                            {formatRupiah(selectedPricing.finalPrice)}
+                          </span>
+                        </div>
+                      </div>
+                    )}
                 </div>
               </div>
 
@@ -951,6 +1071,7 @@ export function RegistrationForm() {
             <section className="min-w-0 border border-navy-3 border-t-2 border-t-neon bg-navy-1 p-4 sm:p-7">
               <PaymentUpload
                 selectedPackage={selectedPackage}
+                pricing={selectedPricing}
                 paymentMethod={paymentMethod}
                 onPaymentMethodChange={setPaymentMethod}
                 proof={proof}
@@ -1029,10 +1150,29 @@ export function RegistrationForm() {
             </div>
             <div className="flex items-center justify-between gap-2 py-3">
               <dt className="text-muted">Total Bayar</dt>
-              <dd className="font-sans text-lg font-semibold text-neon-soft tabular-nums">
-                {formatRupiah(selectedPackage.price)}
+              <dd className="text-right">
+                {selectedPricing.hasDiscount && (
+                  <div className="font-sans text-xs text-muted line-through tabular-nums">
+                    {formatRupiah(selectedPricing.originalPrice)}
+                  </div>
+                )}
+                <div className="font-sans text-lg font-semibold text-neon-soft tabular-nums">
+                  {formatRupiah(selectedPricing.finalPrice)}
+                </div>
               </dd>
             </div>
+            {selectedPricing.hasDiscount &&
+              selectedPricing.pricePerSeat !== null && (
+                <div className="flex items-center justify-between gap-2 py-3">
+                  <dt className="text-muted">Diskon</dt>
+                  <dd className="text-right text-xs font-semibold text-neon-soft">
+                    {selectedPricing.discountLabel}
+                    <span className="block font-sans font-normal text-mint-soft tabular-nums">
+                      {formatRupiah(selectedPricing.pricePerSeat)}/orang
+                    </span>
+                  </dd>
+                </div>
+              )}
             <div className="flex items-center justify-between gap-2 py-3">
               <dt className="text-muted">Pelaksanaan</dt>
               <dd className="text-right text-xs text-mint-soft">

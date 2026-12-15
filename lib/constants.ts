@@ -1,6 +1,11 @@
 export type PackageId = "single" | "bestie" | "sirkel";
 export type PaymentMethodId = "bank" | "qris";
-export type ReferralCategoryId = "aslab_23" | "aslab_24" | "medsos" | "lainnya";
+export type ReferralCategoryId =
+  | "aslab_23"
+  | "aslab_24"
+  | "matakuliah"
+  | "medsos"
+  | "lainnya";
 
 export interface TicketPackage {
   id: PackageId;
@@ -36,6 +41,21 @@ export interface BankAccount {
 
 export interface AslabOption {
   code: string;
+}
+
+export interface MatakuliahReferralOption {
+  code: string;
+  label: string;
+  pricePerSeat?: number;
+}
+
+export interface PackagePricing {
+  originalPrice: number;
+  finalPrice: number;
+  discountAmount: number;
+  hasDiscount: boolean;
+  discountLabel: string | null;
+  pricePerSeat: number | null;
 }
 
 export const EVENT_INFO = {
@@ -233,8 +253,16 @@ export const PRODI_OPTIONS = [
 export const REFERRAL_CATEGORIES: { id: ReferralCategoryId; label: string }[] = [
   { id: "aslab_23", label: "Aslab IR 23" },
   { id: "aslab_24", label: "Aslab IR 24" },
+  { id: "matakuliah", label: "Matakuliah" },
   { id: "medsos", label: "Media Sosial" },
   { id: "lainnya", label: "Lainnya" },
+];
+
+export const MATAKULIAH_REFERRALS: MatakuliahReferralOption[] = [
+  { code: "APSI-AI", label: "APSI-AI", pricePerSeat: 10000 },
+  { code: "Pemrograman Mobile", label: "Pemrograman Mobile" },
+  { code: "Pembelajaran Mesin", label: "Pembelajaran Mesin" },
+  { code: "Pengantar Big Data", label: "Pengantar Big Data" },
 ];
 
 export const ASLAB_ROSTER: Record<"aslab_23" | "aslab_24", AslabOption[]> = {
@@ -272,6 +300,44 @@ export const BANK_ACCOUNTS: BankAccount[] = [
 
 export function getPackageById(id: string | null | undefined): TicketPackage {
   return TICKET_PACKAGES.find((pkg) => pkg.id === id) ?? TICKET_PACKAGES[0];
+}
+
+export function getMatakuliahReferral(
+  code: string | null | undefined
+): MatakuliahReferralOption | undefined {
+  if (!code) return undefined;
+  const normalized = code.trim().toLowerCase();
+  return MATAKULIAH_REFERRALS.find(
+    (item) => item.code.toLowerCase() === normalized
+  );
+}
+
+export function calculatePackagePricing(
+  pkg: TicketPackage,
+  referralCode?: string | null
+): PackagePricing {
+  const mk = getMatakuliahReferral(referralCode);
+  if (mk && typeof mk.pricePerSeat === "number") {
+    const finalPrice = mk.pricePerSeat * pkg.seats;
+    const discountAmount = Math.max(0, pkg.price - finalPrice);
+    return {
+      originalPrice: pkg.price,
+      finalPrice,
+      discountAmount,
+      hasDiscount: discountAmount > 0,
+      discountLabel: `Referral ${mk.label}`,
+      pricePerSeat: mk.pricePerSeat,
+    };
+  }
+
+  return {
+    originalPrice: pkg.price,
+    finalPrice: pkg.price,
+    discountAmount: 0,
+    hasDiscount: false,
+    discountLabel: null,
+    pricePerSeat: null,
+  };
 }
 
 export function buildWhatsappUrl(
