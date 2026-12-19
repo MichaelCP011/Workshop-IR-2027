@@ -271,7 +271,7 @@ export const REFERRAL_CATEGORIES: { id: ReferralCategoryId; label: string }[] = 
 ];
 
 export const MATAKULIAH_REFERRALS: MatakuliahReferralOption[] = [
-  { code: "APSI-AI", label: "APSI-AI", pricePerSeat: 10000 },
+  { code: "Pemrograman Web", label: "Pemrograman Web" },
   { code: "Pemrograman Mobile", label: "Pemrograman Mobile" },
   { code: "Pembelajaran Mesin", label: "Pembelajaran Mesin" },
   { code: "Pengantar Big Data", label: "Pengantar Big Data" },
