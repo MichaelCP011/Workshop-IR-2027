@@ -16,7 +16,6 @@ export interface RegistrationReceipt {
   timestamp: string;
   paketLabel: string;
   totalBayar: number;
-  hargaNormal?: number;
   metodeBayar: string;
   referralAslab: string;
   picNama: string;
@@ -116,14 +115,9 @@ export function downloadRegistrationReceiptPdf(receipt: RegistrationReceipt): vo
   doc.line(margin, y, margin + contentWidth, y);
   y += 6;
 
-  const totalDisplay =
-    receipt.hargaNormal && receipt.hargaNormal > receipt.totalBayar
-      ? `${formatRupiah(receipt.totalBayar)} (Harga Normal ${formatRupiah(receipt.hargaNormal)})`
-      : formatRupiah(receipt.totalBayar);
-
   const paymentRows: [string, string][] = [
     ["Paket Pendaftaran", receipt.paketLabel],
-    ["Total Pembayaran", totalDisplay],
+    ["Total Pembayaran", formatRupiah(receipt.totalBayar)],
     ["Metode Pembayaran", receipt.metodeBayar],
     ["Sumber / Kode Referral", receipt.referralAslab],
     ["Peserta 1", `${receipt.picNama} (${receipt.picWa})`],

@@ -2,12 +2,9 @@ import { NextResponse } from "next/server";
 import {
   EVENT_INFO,
   PRODI_OPTIONS,
-  calculatePackagePricing,
-  getMatakuliahReferral,
   getPackageById,
   type PackageId,
   type PaymentMethodId,
-  type ReferralCategoryId,
 } from "@/lib/constants";
 
 interface ParticipantPayload {
@@ -22,8 +19,6 @@ interface ParticipantPayload {
 interface RegisterPayload {
   packageId: PackageId;
   paymentMethod: PaymentMethodId;
-  referralCategory?: ReferralCategoryId;
-  referralCode?: string;
   referralAslab: string;
   participants: ParticipantPayload[];
   proof: {
@@ -162,23 +157,6 @@ export async function POST(request: Request) {
     const detailPeserta = summarizeParticipants(cleanParticipants);
     const referralAslab = (body.referralAslab || "Lainnya").trim();
 
-    let effectiveReferralCode = body.referralCode?.trim() || "";
-    if (!effectiveReferralCode && referralAslab.startsWith("Matakuliah — ")) {
-      effectiveReferralCode = referralAslab.slice("Matakuliah — ".length).trim();
-    }
-
-    if (
-      body.referralCategory === "matakuliah" &&
-      !getMatakuliahReferral(effectiveReferralCode)
-    ) {
-      return NextResponse.json(
-        { ok: false, error: "Kode referral matakuliah tidak valid." },
-        { status: 400 }
-      );
-    }
-
-    const pricing = calculatePackagePricing(pkg, effectiveReferralCode);
-
     const gasWebhookUrl = process.env.GAS_WEBHOOK_URL?.trim();
 
     if (gasWebhookUrl) {
@@ -187,7 +165,7 @@ export async function POST(request: Request) {
         regId,
         paket: pkg.label,
         jumlahPeserta: pkg.seats,
-        totalBayar: pricing.finalPrice,
+        totalBayar: pkg.price,
         metodeBayar: metodeLabel,
         referralAslab,
         picNama: pic.nama,
@@ -237,8 +215,7 @@ export async function POST(request: Request) {
           regId,
           timestamp,
           paketLabel: pkg.label,
-          totalBayar: pricing.finalPrice,
-          hargaNormal: pricing.originalPrice,
+          totalBayar: pkg.price,
           metodeBayar: metodeLabel,
           referralAslab,
           picNama: pic.nama,
@@ -258,8 +235,7 @@ export async function POST(request: Request) {
         regId,
         timestamp,
         paketLabel: pkg.label,
-        totalBayar: pricing.finalPrice,
-        hargaNormal: pricing.originalPrice,
+        totalBayar: pkg.price,
         metodeBayar: metodeLabel,
         referralAslab,
         picNama: pic.nama,
